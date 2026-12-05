@@ -20915,3 +20915,9 @@ Chính sách viết: `docs/WRITING_POLICY.md` · Yêu cầu hình: `docs/image_r
 그림 52장(표지 8 · 본문·실패 18 · 비교 12 · 연습 과제 14)은 Genspark로 만들어 v1.1(2026-11-25)에 넣었습니다. 요청과 다르게 나온 그림은 그림 설명과 '실제 결과'에 있는 그대로 적었습니다. v1.2(2026-11-25)에서 그림이 없던 단계 10곳에 단계 그림을, 부마다 연습 과제 3개(모두 18개)를 더했습니다. 새 그림 32장 중 30장은 v1.3(2026-11-26)에 넣었고, 요청과 다른 그림이 온 연습 과제 2장(d25·d27)은 다시 요청 중이라 '그림 준비 중' 자리로 보입니다(요청 꾸러미: `docs/구조먼저그리기연구실_04_디테일편_추가그림요청_v1.2.zip`). 실험 패널은 그림 없이도 모두 동작합니다.
 
 Tên nhân vật·thiết lập·hình vẽ không được sử dụng khi chưa có sự cho phép của tác giả bản quyền Ahn Sangsun. Hình nhân vật: [fruitfly-lab-expressions](https://github.com/adminmrobo/fruitfly-lab-expressions).
+
+## 마지막 장 · 런웨이 — AI에게 건네는 드로잉 규칙 (2026-12-05)
+
+- `runway.html` — 하루(형태)·시아(표현)·모아(마감)가 이 편의 원리를 규칙 카드 3줄씩으로 AI에게 건네고, 규칙 그대로(1세트)와 보강판(2세트)을 그려 X1·X2·X3·작화선생이 심사한 뒤 최종 프롬프트를 독자에게 넘기는 1관 공통 장.
+- 다시 만들기: `python3 build/runway.py` (원본 `build/runway_series.json`, 규칙 묶음 `docs/runway_rules.json`·`docs/RUNWAY_RULES.md`, 그림 요청문 `docs/runway_jobs.jsonl`). build.py로 목차를 다시 만든 뒤에는 한 번 더 돌린다.
+- 1관 통합 드로잉 규칙서: https://adminmrobo.github.io/adminmrobo-structure_first_drawing_lab/runway_all.html
