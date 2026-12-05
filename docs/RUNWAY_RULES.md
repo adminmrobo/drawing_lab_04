@@ -1,4 +1,4 @@
-# 런웨이 — AI에게 건네는 드로잉 규칙 v1.0
+# 런웨이 — AI에게 건네는 드로잉 규칙 v1.1
 
 > 구조 먼저 그리기 연구실 04 · 디테일 편 · 1관 마지막 장. 페이지: https://adminmrobo.github.io/drawing_lab_04/runway.html
 
@@ -27,7 +27,7 @@
    1세트: `Highlights on the same side in both eyes.`  
    2세트: `Light from the upper left: one main highlight in the upper left of BOTH irises, in the same position.`
 
-### 최종 프롬프트 (심사 대기 · 보강판 후보)
+### 최종 프롬프트 (2세트)
 
 ```
 Illustration, vertical 2:3.
@@ -61,7 +61,7 @@ Not resembling any real person or famous character; no text, numbers or logos in
    1세트: `A small mouth; expression lives in the corners.`  
    2세트: `Small mouth; expression comes from the mouth corners only — slight upturn, closed lips.`
 
-### 최종 프롬프트 (심사 대기 · 보강판 후보)
+### 최종 프롬프트 (2세트)
 
 ```
 Illustration, vertical 2:3.
@@ -95,7 +95,7 @@ Not resembling any real person or famous character; no text, numbers or logos in
    1세트: `Paint base color, then shadow, then highlight.`  
    2세트: `Coloring order: flat base color, one shadow layer, then a few highlights; no more than three steps per material.`
 
-### 최종 프롬프트 (심사 대기 · 보강판 후보)
+### 최종 프롬프트 (2세트)
 
 ```
 Illustration, vertical 2:3.
