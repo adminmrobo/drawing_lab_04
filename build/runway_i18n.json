@@ -1,0 +1,308 @@
+{
+ "en": {
+  "short": "Structure-First Drawing Lab 04 · Details",
+  "theme": "hexagon eyes · painting eyes · nose, ears, mouth · hair as masses",
+  "stage": "the end of the runway with a close-up camera",
+  "parts": [
+   "Part 1 Eye shape",
+   "Part 2 Painting the eye",
+   "Part 4 Hair"
+  ],
+  "rules": {
+   "haru": [
+    "Start the eye from a hexagon frame.",
+    "The upper eyelid line is the thickest.",
+    "Highlights on the same light-side spot in both eyes."
+   ],
+   "sia": [
+    "The top of the eye white is shaded by the upper lid.",
+    "Ears between eye and nose height; the nose is one small shadow.",
+    "Keep the mouth small; expression lives in the corners."
+   ],
+   "moa": [
+    "Split the hair into a few big masses first.",
+    "Detail order: face > hair > clothes.",
+    "Paint in order: base color → shadow → highlight."
+   ]
+  },
+  "weak": [
+   "pinned the highlight to 'the same spot in both eyes'",
+   "wrote the number of hair masses",
+   "extended the detail order to the clothes"
+  ],
+  "outfit": {
+   "haru": "white collared blouse",
+   "sia": "black knit and silver earrings",
+   "moa": "blouse with a small ribbon"
+  },
+  "comments": {
+   "x1": "Fixed features all match. Moa's outfit drifted toward the character sheet instead of the request.",
+   "x2": "Highlight position, eye-white shading and detail order were kept in both sets.",
+   "x3": "Eyes and hair look natural.",
+   "teacher": "The 'hexagon frame' was ignored even with numbers. The style's default is round eyes, so one rule line hardly changes it."
+  },
+  "actual": {
+   "s1_haru": "Highlights on the same side in both eyes. The eyes are round; no hexagon frame shows",
+   "s1_sia": "A lid shadow on the top of the eye whites. A small closed mouth",
+   "s1_moa": "Hair split into big masses. An apron and a red plaid bow tie appeared",
+   "s2_haru": "Almost the same as Set 1. The upper lid line is the thickest",
+   "s2_sia": "Almost the same as Set 1",
+   "s2_moa": "The apron is gone but the plaid bow tie remains"
+  }
+ },
+ "zh": {
+  "short": "先画结构的绘画实验室 04 · 细节篇",
+  "theme": "六边形眼睛 · 上色 · 鼻耳口 · 块状头发",
+  "stage": "有特写镜头的T台尽头",
+  "parts": [
+   "第1部 眼睛形状",
+   "第2部 眼睛上色",
+   "第4部 头发"
+  ],
+  "rules": {
+   "haru": [
+    "眼睛从六边形框开始。",
+    "上眼睑线最粗。",
+    "两只眼睛的高光都在光源一侧的同一位置。"
+   ],
+   "sia": [
+    "眼白上方有上眼睑的阴影。",
+    "耳朵在眼睛和鼻子之间的高度，鼻子是一点阴影。",
+    "嘴画小，用嘴角做表情。"
+   ],
+   "moa": [
+    "头发先分成几大块。",
+    "信息量按脸 > 头发 > 衣服的顺序。",
+    "上色按底色 → 阴影 → 高光的顺序。"
+   ]
+  },
+  "weak": [
+   "把高光位置钉成“两眼同一位置”",
+   "用数字写出头发块数",
+   "把信息量顺序写到衣服为止"
+  ],
+  "outfit": {
+   "haru": "白色翻领衬衫",
+   "sia": "黑色针织衫和银耳环",
+   "moa": "带小蝴蝶结的衬衫"
+  },
+  "comments": {
+   "x1": "固定特征全对。Moa的服装没照要求，被设定表拉了过去。",
+   "x2": "高光位置、眼白阴影、信息量顺序两组都遵守了。",
+   "x3": "眼睛和头发都很自然。",
+   "teacher": "“六边形框”写成数字也没遵守。画风默认是圆眼睛，一行规则很难改变。"
+  },
+  "actual": {
+   "s1_haru": "两眼高光在同一侧。眼睛是圆的，看不出六边形框",
+   "s1_sia": "眼白上方有眼睑阴影。小嘴紧闭",
+   "s1_moa": "头发分成大块。出现了围裙和红格子领结",
+   "s2_haru": "和第1组几乎一样。上眼睑线最粗",
+   "s2_sia": "和第1组几乎一样",
+   "s2_moa": "围裙没了，格子领结还在"
+  }
+ },
+ "ja": {
+  "short": "構造から先に描く研究室 04 · ディテール編",
+  "theme": "六角形の目 · 目の塗り · 鼻・耳・口 · かたまりの髪",
+  "stage": "クローズアップ撮影のあるランウェイの端",
+  "parts": [
+   "第1部 目の形",
+   "第2部 目の塗り",
+   "第4部 髪"
+  ],
+  "rules": {
+   "haru": [
+    "目は六角形の枠から始める。",
+    "上まぶたの線がいちばん太い。",
+    "ハイライトは両目とも光源側の同じ位置に。"
+   ],
+   "sia": [
+    "白目の上には上まぶたの影ができる。",
+    "耳は目と鼻の間の高さ、鼻は影ひとつ。",
+    "口は小さく、口角で表情を作る。"
+   ],
+   "moa": [
+    "髪はまず大きなかたまりいくつかに分ける。",
+    "情報量は顔 > 髪 > 服の順。",
+    "塗りは下塗り → 影 → ハイライトの順。"
+   ]
+  },
+  "weak": [
+   "ハイライトの位置を「両目の同じ位置」に固定した",
+   "髪のかたまりの数を数字で書いた",
+   "情報量の順を服まで書いた"
+  ],
+  "outfit": {
+   "haru": "白い襟付きブラウス",
+   "sia": "黒いニットと銀のイヤリング",
+   "moa": "小さなリボンのブラウス"
+  },
+  "comments": {
+   "x1": "固定値はすべて合っています。モアの衣装は頼んだものではなく設定シート側に引っぱられました。",
+   "x2": "ハイライトの位置、白目の影、情報量の順は両セットとも守りました。",
+   "x3": "目と髪が自然です。",
+   "teacher": "「六角形の枠」は数字で書いても従いませんでした。絵柄の基本が丸い目なので、ルール1行ではなかなか変わりません。"
+  },
+  "actual": {
+   "s1_haru": "両目のハイライトが同じ側にある。目は丸く、六角形の枠は見えない",
+   "s1_sia": "白目の上にまぶたの影。口は小さく閉じている",
+   "s1_moa": "髪が大きなかたまりに分かれる。エプロンと赤いチェックの蝶ネクタイが出た",
+   "s2_haru": "第1セットとほぼ同じ。上まぶたの線がいちばん太い",
+   "s2_sia": "第1セットとほぼ同じ",
+   "s2_moa": "エプロンは消えたがチェックの蝶ネクタイは残った"
+  }
+ },
+ "ru": {
+  "short": "Лаборатория рисования со структуры 04 · Детали",
+  "theme": "шестиугольные глаза · раскраска глаз · нос, уши, рот · волосы массами",
+  "stage": "конец подиума с камерой для крупного плана",
+  "parts": [
+   "Часть 1 Форма глаза",
+   "Часть 2 Раскраска глаза",
+   "Часть 4 Волосы"
+  ],
+  "rules": {
+   "haru": [
+    "Глаз начинать с шестиугольной рамки.",
+    "Линия верхнего века самая толстая.",
+    "Блики в обоих глазах на одном месте со стороны света."
+   ],
+   "sia": [
+    "Верх белка затенён верхним веком.",
+    "Уши на высоте между глазами и носом; нос — одно пятно тени.",
+    "Рот маленький, выражение — в уголках."
+   ],
+   "moa": [
+    "Сначала разделить волосы на несколько крупных масс.",
+    "Детали по убыванию: лицо > волосы > одежда.",
+    "Красить по порядку: основа → тень → блик."
+   ]
+  },
+  "weak": [
+   "закрепили место блика как «одно и то же в обоих глазах»",
+   "записали число масс волос",
+   "довели порядок деталей до одежды"
+  ],
+  "outfit": {
+   "haru": "белая блузка с воротником",
+   "sia": "чёрный свитер и серебряные серьги",
+   "moa": "блузка с маленьким бантом"
+  },
+  "comments": {
+   "x1": "Постоянные черты все верны. Наряд Моа ушёл не к заказу, а к листу персонажа.",
+   "x2": "Место блика, тень на белках и порядок деталей выполнены в обоих наборах.",
+   "x3": "Глаза и волосы естественны.",
+   "teacher": "«Шестиугольную рамку» не выполнили даже с числами. По умолчанию стиль рисует круглые глаза — одной строкой это трудно изменить."
+  },
+  "actual": {
+   "s1_haru": "Блики в обоих глазах с одной стороны. Глаза круглые, рамки не видно",
+   "s1_sia": "Тень века на белках. Маленький сомкнутый рот",
+   "s1_moa": "Волосы разделены крупными массами. Появились фартук и красная клетчатая бабочка",
+   "s2_haru": "Почти как набор 1. Линия верхнего века самая толстая",
+   "s2_sia": "Почти как набор 1",
+   "s2_moa": "Фартук исчез, клетчатая бабочка осталась"
+  }
+ },
+ "uz": {
+  "short": "Tuzilishni avval chizish laboratoriyasi 04 · Detal",
+  "theme": "olti burchakli ko‘z · ko‘zni bo‘yash · burun, quloq, og‘iz · to‘dalangan soch",
+  "stage": "yaqin plan kamerasi bor podium oxiri",
+  "parts": [
+   "1-qism Ko‘z shakli",
+   "2-qism Ko‘zni bo‘yash",
+   "4-qism Soch"
+  ],
+  "rules": {
+   "haru": [
+    "Ko‘zni olti burchakli ramkadan boshlang.",
+    "Yuqori qovoq chizig‘i eng qalin.",
+    "Yaltiroq nuqta ikkala ko‘zda ham yorug‘lik tomonda bir xil joyda."
+   ],
+   "sia": [
+    "Ko‘z oqining yuqori qismida qovoq soyasi bor.",
+    "Quloqlar ko‘z va burun orasidagi balandlikda, burun — bitta soya nuqtasi.",
+    "Og‘iz kichik, ifoda og‘iz burchaklarida."
+   ],
+   "moa": [
+    "Sochni avval bir nechta katta to‘daga bo‘ling.",
+    "Detal miqdori: yuz > soch > kiyim.",
+    "Bo‘yash tartibi: asosiy rang → soya → yaltiroq."
+   ]
+  },
+  "weak": [
+   "yaltiroq joyini «ikkala ko‘zda bir xil joy» deb mahkamladik",
+   "soch to‘dalari sonini yozdik",
+   "detal tartibini kiyimgacha yozdik"
+  ],
+  "outfit": {
+   "haru": "oq yoqali bluzka",
+   "sia": "qora to‘qima va kumush sirg‘alar",
+   "moa": "kichik lentali bluzka"
+  },
+  "comments": {
+   "x1": "O‘zgarmas belgilarning hammasi to‘g‘ri. Moaning kiyimi so‘ralganiga emas, qahramon varag‘iga tortildi.",
+   "x2": "Yaltiroq joyi, ko‘z oqidagi soya va detal tartibi ikkala to‘plamda bajarildi.",
+   "x3": "Ko‘z va soch tabiiy.",
+   "teacher": "«Olti burchakli ramka» raqam bilan yozilganda ham bajarilmadi. Uslubning odatiy ko‘zi dumaloq, bitta qator bilan uni o‘zgartirish qiyin."
+  },
+  "actual": {
+   "s1_haru": "Ikkala ko‘zda yaltiroq bir tomonda. Ko‘zlar dumaloq, olti burchakli ramka ko‘rinmaydi",
+   "s1_sia": "Ko‘z oqi tepasida qovoq soyasi. Kichik yopiq og‘iz",
+   "s1_moa": "Soch katta to‘dalarga bo‘lingan. Fartuk va qizil katakli bo‘yinbog‘ chiqdi",
+   "s2_haru": "1-to‘plam bilan deyarli bir xil. Yuqori qovoq chizig‘i eng qalin",
+   "s2_sia": "1-to‘plam bilan deyarli bir xil",
+   "s2_moa": "Fartuk yo‘qoldi, katakli bo‘yinbog‘ qoldi"
+  }
+ },
+ "vi": {
+  "short": "Vẽ nhân vật nhìn cấu trúc trước 04 · Chi tiết",
+  "theme": "mắt lục giác · tô mắt · mũi, tai, miệng · tóc theo khối",
+  "stage": "cuối sàn diễn có máy quay cận cảnh",
+  "parts": [
+   "Phần 1 Hình dáng mắt",
+   "Phần 2 Tô mắt",
+   "Phần 4 Tóc"
+  ],
+  "rules": {
+   "haru": [
+    "Mắt bắt đầu từ khung lục giác.",
+    "Đường mí trên đậm nhất.",
+    "Điểm sáng ở cả hai mắt nằm cùng một chỗ phía nguồn sáng."
+   ],
+   "sia": [
+    "Phía trên lòng trắng có bóng của mí trên.",
+    "Tai ở độ cao giữa mắt và mũi, mũi là một chấm bóng.",
+    "Miệng nhỏ, biểu cảm nằm ở khóe miệng."
+   ],
+   "moa": [
+    "Chia tóc thành vài khối lớn trước.",
+    "Lượng chi tiết: mặt > tóc > quần áo.",
+    "Tô theo thứ tự: màu nền → bóng → điểm sáng."
+   ]
+  },
+  "weak": [
+   "chốt vị trí điểm sáng là “cùng chỗ ở hai mắt”",
+   "ghi số khối tóc",
+   "ghi thứ tự chi tiết tới tận quần áo"
+  ],
+  "outfit": {
+   "haru": "áo blouse trắng có cổ",
+   "sia": "áo len đen và khuyên tai bạc",
+   "moa": "áo blouse có nơ nhỏ"
+  },
+  "comments": {
+   "x1": "Đặc điểm cố định đều đúng. Trang phục của Moa bị kéo về phía bảng thiết lập chứ không theo yêu cầu.",
+   "x2": "Vị trí điểm sáng, bóng trên lòng trắng và thứ tự chi tiết đều được giữ ở cả hai bộ.",
+   "x3": "Mắt và tóc tự nhiên.",
+   "teacher": "“Khung lục giác” dù viết bằng số vẫn không được làm theo. Nét vẽ mặc định là mắt tròn, một dòng quy tắc khó mà đổi được."
+  },
+  "actual": {
+   "s1_haru": "Điểm sáng hai mắt cùng một phía. Mắt tròn, không thấy khung lục giác",
+   "s1_sia": "Bóng mí trên lòng trắng. Miệng nhỏ khép lại",
+   "s1_moa": "Tóc chia thành khối lớn. Xuất hiện tạp dề và nơ bướm caro đỏ",
+   "s2_haru": "Gần như bộ 1. Đường mí trên đậm nhất",
+   "s2_sia": "Gần như bộ 1",
+   "s2_moa": "Tạp dề biến mất nhưng nơ caro vẫn còn"
+  }
+ }
+}
