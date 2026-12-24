@@ -72,3 +72,5 @@ dict(id="block",key="st04_block",img="d7_moa_hair_blocks",name="모아의 머리
  fix=("덩어리 사이의 경계가 옅은 색이라 흐릿합니다.","A darker shadow separates each hair mass from the next one."),
  to="덩어리를 또렷하게 한 모아",who=MOA+", wearing a camel cardigan over a white blouse with a plaid bow, front view, upper body",ref="moa_anime_base.png",why="같은 인물에서 덩어리의 경계만 또렷해지는지 봅니다."),
 ]
+FR = {"block":"Framing: upper body from the top of the head to the waist, the figure fills the picture; not a full-body picture."}
+for _i in ITEMS: _i["fr"] = FR.get(_i["id"], "Framing: close-up portrait, the head fills most of the picture, cropped at the upper chest; not a full-body picture.")
