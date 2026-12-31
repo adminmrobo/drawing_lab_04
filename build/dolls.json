@@ -52,7 +52,33 @@
     "w": 270,
     "h": 270
    }
-  ]
+  ],
+  "tr": {
+   "en": [
+    "The face is turned 40 degrees. The eye on the far side is narrower.",
+    "In \"Adjust one by one\", change \"Iris size\" and see how the look changes when more white shows."
+   ],
+   "zh": [
+    "脸转了 40 度。转过去的一侧眼睛更窄。",
+    "在“逐项调整”中改变“瞳孔大小”，看眼白增多时神情如何变化。"
+   ],
+   "ja": [
+    "顔を40度回した姿です。向こう側の目のほうが狭くなります。",
+    "「一つずつ調節する」で「瞳の大きさ」を変え、白目が増えると印象がどう変わるか見てください。"
+   ],
+   "uz": [
+    "Yuz 40 darajaga burilgan. Narigi tomondagi koʻz torroq.",
+    "«Birma-bir sozlash»da «Qorachiq kattaligi»ni oʻzgartirib, koʻz oqi koʻpaysa qiyofa qanday oʻzgarishini koʻring."
+   ],
+   "ru": [
+    "Лицо повёрнуто на 40 градусов. Глаз на дальней стороне уже.",
+    "В «Настроить по отдельности» меняйте «Размер радужки» и смотрите, что даёт больше белка."
+   ],
+   "vi": [
+    "Khuôn mặt xoay 40 độ. Mắt ở phía xa hẹp hơn.",
+    "Ở \"Chỉnh từng phần\", đổi \"Cỡ tròng mắt\" và xem khi lòng trắng nhiều lên thì nét mặt đổi thế nào."
+   ]
+  }
  },
  "02_eye_paint.html": {
   "see": "화난 얼굴입니다. 눈썹이 감정의 종류를 먼저 말해 줍니다.",
@@ -107,7 +133,33 @@
     "w": 270,
     "h": 270
    }
-  ]
+  ],
+  "tr": {
+   "en": [
+    "An angry face. The eyebrows show which emotion it is first.",
+    "In \"Adjust one by one\", reverse only the tilt of the eyebrows and see how the emotion changes."
+   ],
+   "zh": [
+    "愤怒的脸。从眉毛最先看出是哪种情绪。",
+    "在“逐项调整”中只把眉毛的“倾斜”反过来，看情绪有何变化。"
+   ],
+   "ja": [
+    "怒った顔です。どの感情かは、まず眉から読み取れます。",
+    "「一つずつ調節する」で眉の「傾き」だけを逆にし、感情がどう変わって見えるか確かめてください。"
+   ],
+   "uz": [
+    "Gʻazabli yuz. Qaysi hissiyot ekani avval qoshlardan bilinadi.",
+    "«Birma-bir sozlash»da faqat qosh «Qiyalik»ini teskari qilib, hissiyot qanday oʻzgarishini tekshiring."
+   ],
+   "ru": [
+    "Сердитое лицо. Какая это эмоция, видно прежде всего по бровям.",
+    "В «Настроить по отдельности» разверните только «Наклон» бровей и посмотрите, как изменится эмоция."
+   ],
+   "vi": [
+    "Khuôn mặt giận. Nhìn lông mày là biết trước tiên đó là cảm xúc nào.",
+    "Ở \"Chỉnh từng phần\", chỉ đảo \"Độ nghiêng\" của lông mày và xem cảm xúc đổi ra sao."
+   ]
+  }
  },
  "03_nose_ear_mouth.html": {
   "see": "입을 벌린 놀란 얼굴입니다. 코는 아주 짧은 선으로만 그렸습니다.",
@@ -162,7 +214,33 @@
     "w": 270,
     "h": 270
    }
-  ]
+  ],
+  "tr": {
+   "en": [
+    "A surprised face with an open mouth. The nose is only a very short line.",
+    "In \"Adjust one by one\", change \"Open\" and \"Width\" of the mouth and compare the shapes."
+   ],
+   "zh": [
+    "张着嘴的惊讶脸。鼻子只用很短的线表示。",
+    "在“逐项调整”中改变嘴的“张开”和“宽度”，比较嘴形。"
+   ],
+   "ja": [
+    "口を開けた驚きの顔です。鼻はごく短い線だけで描いています。",
+    "「一つずつ調節する」で口の「開き」と「幅」を変え、口の形を比べてください。"
+   ],
+   "uz": [
+    "Ogʻzi ochiq hayratli yuz. Burun juda qisqa chiziq bilan chizilgan.",
+    "«Birma-bir sozlash»da ogʻizning «Ochilishi» va «Kengligi»ni oʻzgartirib, shakllarini solishtiring."
+   ],
+   "ru": [
+    "Удивлённое лицо с открытым ртом. Нос — лишь очень короткая линия.",
+    "В «Настроить по отдельности» меняйте «Открытие» и «Ширину» рта и сравните формы."
+   ],
+   "vi": [
+    "Khuôn mặt ngạc nhiên há miệng. Mũi chỉ là một nét rất ngắn.",
+    "Ở \"Chỉnh từng phần\", đổi \"Độ mở\" và \"Độ rộng\" của miệng rồi so sánh hình miệng."
+   ]
+  }
  },
  "04_hair.html": {
   "see": "머리카락을 큰 덩어리와 가는 가닥으로 나눈 모습입니다.",
@@ -217,6 +295,32 @@
     "w": 270,
     "h": 270
    }
-  ]
+  ],
+  "tr": {
+   "en": [
+    "Hair divided into big masses and thin strands.",
+    "Switch the view to \"Outline\" and see whether the hairstyle still reads without the thin strands."
+   ],
+   "zh": [
+    "头发分成大块和细发丝的样子。",
+    "切换到“轮廓”视图，看去掉细发丝后发型是否仍能辨认。"
+   ],
+   "ja": [
+    "髪を大きなかたまりと細い毛束に分けた姿です。",
+    "表示を「輪郭」に変えて、細い毛束がなくても髪型が読み取れるか見てください。"
+   ],
+   "uz": [
+    "Soch katta boʻlaklar va ingichka tolalarga ajratilgan.",
+    "Koʻrinishni «Kontur»ga oʻtkazib, ingichka tolalarsiz ham soch turmagi bilinadimi, koʻring."
+   ],
+   "ru": [
+    "Волосы разделены на крупные массы и тонкие пряди.",
+    "Включите «Контур» и проверьте, читается ли причёска без тонких прядей."
+   ],
+   "vi": [
+    "Tóc được chia thành mảng lớn và sợi mảnh.",
+    "Chuyển sang \"Đường viền\" và xem bỏ sợi mảnh đi thì kiểu tóc có còn nhận ra không."
+   ]
+  }
  }
 }
