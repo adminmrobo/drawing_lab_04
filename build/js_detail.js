@@ -324,7 +324,7 @@ var CHECK6=['① 자리와 각도(부위 위치·고개 방향)','② 구조(육
 var FAIL6=[1,0,0,1,1,2,3,4];var FAILWHY6=['동공이 각막 밖으로 튀어나왔습니다.','비스듬한 얼굴인데 두 눈의 너비가 같습니다.','귀가 눈~코끝 사이보다 낮습니다.','벌린 입의 어금니가 정면을 향합니다.','머리카락이 머리 밑그림에 붙어 부피가 없습니다.','코만 실감 나게 진해 다른 부위와 정보량이 다릅니다.','흰자가 순백이고 눈동자가 한 색이라 스티커 같습니다.','눈썹 끝이 올라가 기쁨이 아니라 화로 읽힙니다.'];
 P.p6_check=function(h){var c=ctl(h),sel=c.querySelector('select');h.innerHTML='';var list=document.createElement('div');list.style.cssText='display:flex;flex-direction:column;gap:6px';h.appendChild(list);var done=0;
   function build(){list.innerHTML='';done=0;CHECK6.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.className='btn';b.style.textAlign='left';b.textContent=t;b.addEventListener('click',function(){press(i,b);});list.appendChild(b);});out(h).innerHTML='점검표를 <b>위에서부터</b> 눌러 보세요.';}
-  function press(i,b){var f=+sel.value,at=FAIL6[f];if(i!==done){out(h).innerHTML='순서대로! 먼저 <b>'+CHECK6[done]+'</b>을 보세요. 큰 것에서 작은 것 순서입니다.';return;}
+  function press(i,b){var f=+sel.value,at=FAIL6[f];if(done>=99)return;if(i!==done){out(h).innerHTML='순서대로! 먼저 <b>'+CHECK6[done]+'</b>을 보세요. 큰 것에서 작은 것 순서입니다.';return;}
     if(i<at){b.style.borderColor=C.green;b.style.background='#ecf7ef';b.textContent=CHECK6[i]+' — 통과';done++;out(h).innerHTML=CHECK6[i]+' 통과. 다음 항목으로.';}
     else{b.style.borderColor=C.red;b.style.background='#fdeceb';b.textContent=CHECK6[i]+' — 여기서 걸림';done=99;out(h).innerHTML='<b>'+CHECK6[i]+'</b>에서 처음 걸렸습니다: '+FAILWHY6[f]+' 아래 실패 카드 f'+(f+1)+'에서 고치는 조각을 보세요.';}}
   sel.addEventListener('change',build);build();};

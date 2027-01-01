@@ -98,7 +98,7 @@ function noseDraw(s,x,y,sz,lv,side){side=side||1;var g=el('g',{},s);
   else{pth(g,'M'+P2(x+side*sz*0.02,y-sz*0.75)+' L'+P2(x+side*sz*0.08,y-sz*0.2)+' Q'+P2(x+side*sz*0.22,y-sz*0.02)+' '+P2(x+side*sz*0.12,y+sz*0.05),{w:2});pth(g,'M'+P2(x-side*sz*0.22,y-sz*0.02)+' q '+P2(side*sz*0.04,sz*0.06)+' '+P2(side*sz*0.1,sz*0.03)+' M'+P2(x+side*sz*0.02,y+sz*0.04)+' q '+P2(side*sz*0.05,sz*0.02)+' '+P2(side*sz*0.1,-sz*0.01),{w:1.6});}
   return g;}
 /* 입 모양 */
-var MOUTHS={smile:'웃는 입',open:'открытый рот',closed:'сомкнутый рот',wide:'크게 벌린 입',half:'Полуоткрытый рот',grin:'Ухмыляющийся рот'};
+var MOUTHS={smile:'Улыбающийся рот',open:'открытый рот',closed:'сомкнутый рот',wide:'Широко открытый рот',half:'Полуоткрытый рот',grin:'Ухмыляющийся рот'};
 function mouthDraw(s,x,y,w,type){var g=el('g',{},s),hw=w/2;
   if(type==='smile')pth(g,'M'+P2(x-hw,y)+' Q'+P2(x,y+w*0.32)+' '+P2(x+hw,y),{w:2.4});
   else if(type==='closed')pth(g,'M'+P2(x-hw*0.6,y+w*0.06)+' Q'+P2(x,y-w*0.1)+' '+P2(x+hw*0.6,y+w*0.06),{w:2.4});
@@ -137,7 +137,7 @@ P.p1_hex=function(h){var W=520,H=330;
     el('circle',{cx:g.I[0],cy:g.I[1],r:7,fill:C.blue},s);el('circle',{cx:g.O[0],cy:g.O[1],r:7,fill:C.blue},s);
     ktxt(s,g.I[0],g.I[1]+28,'внутренний уголок глаза',{size:13,anchor:'middle',fill:C.blue,weight:'bold'});ktxt(s,g.O[0],g.O[1]+28,'внешний уголок глаза',{size:13,anchor:'middle',fill:C.blue,weight:'bold'});
     hline(s,90,430,190,'',FC.guide2);
-    var ang=deg(Math.atan((b-a)/10));var lab=ang>=8?'올라간 눈 — 날카롭고 강한 인상':ang>=0?'Базовый глаз — внешний уголок немного выше':'처진 눈 — 부드럽고 순한 인상';
+    var ang=deg(Math.atan((b-a)/10));var lab=ang>=8?'Приподнятые глаза — острый, сильный образ':ang>=0?'Базовый глаз — внешний уголок немного выше':'Опущенные глаза — мягкий, кроткий образ';
     out(h).innerHTML='Если ширину глаза принять за 10, внешний уголок выше внутреннего <b>'+num(b-a,1)+'</b> выше → наклон '+num(b-a,1)+' ÷ 10 = <b>'+num((b-a)/10,2)+'</b>, угол около <b>'+num(ang,1)+'°</b> → <b>'+lab+'</b>. '+
       (a<0&&ang>=8?'Опущено до внутреннего уголка — выглядит острее.':'')+' <span class="hint">Радужка и ресницы остались прежними, сдвинуты только две вершины.</span>';}
   allIn(h,draw);draw();};
@@ -150,7 +150,7 @@ P.p1_cornea=function(h){var W=520,H=340;
     var corn='M'+P2(ix,cy-ih)+' Q'+P2(ix-r*0.42,cy)+' '+P2(ix,cy+ih);el('path',{d:corn+' Z',fill:'rgba(160,210,240,.35)'},s);pth(s,corn,{stroke:C.blue,w:2.4});
     el('line',{x1:ix,y1:cy-ih,x2:ix,y2:cy+ih,stroke:'#8a5a2b','stroke-width':6},s);
     var px=ix-v*r*0.025;el('ellipse',{cx:px,cy:cy,rx:5,ry:ih*0.38,fill:'#1d1622'},s);
-    ktxt(s,ix-r*0.5,cy-ih-10,'роговица (прозрачная оболочка)',{size:12.5,fill:C.blue,weight:'bold',anchor:'middle'});ktxt(s,ix+14,cy+ih+20,'홍채',{size:12.5,fill:'#8a5a2b',weight:'bold'});ktxt(s,px-14,cy+ih*0.55,'зрачок',{size:12.5,fill:C.ink,weight:'bold',anchor:'end'});
+    ktxt(s,ix-r*0.5,cy-ih-10,'роговица (прозрачная оболочка)',{size:12.5,fill:C.blue,weight:'bold',anchor:'middle'});ktxt(s,ix+14,cy+ih+20,'Радужка',{size:12.5,fill:'#8a5a2b',weight:'bold'});ktxt(s,px-14,cy+ih*0.55,'зрачок',{size:12.5,fill:C.ink,weight:'bold',anchor:'end'});
     var surf=ix-r*0.21;var st=v<=2?0:(px>surf+3?1:2);var txt=['Зрачок внутри роговицы (над плоскостью радужки) — правильная структура','Зрачок прилип к поверхности роговицы','Зрачок выступает за пределы роговицы'];
     out(h).innerHTML='положение зрачка <b>'+v+'</b> (0 = плоскость радужки). До поверхности роговицы <b>'+f2(Math.max(0,px-surf),0)+'px</b>. '+verdict(st===0,txt[st])+'. <span class="hint">Порядок снаружи внутрь: роговица → радужка → зрачок (отверстие в центре радужки).</span>';}
   allIn(h,draw);draw();};
@@ -172,7 +172,7 @@ P.p1_hatch=function(h){var W=520,H=320;
   function draw(){var L=rv(h,'lash'),I=rv(h,'iris');var s=svgOf(h,W,H);bg(s,W,H);eyeDraw(s,260,180,300,{lash:L,irisLines:I,iris:'#c7c0cc',pupilCol:'#5a4a62',hl:1});
     var ok=I>0&&I<=L*0.7,flat=I===0;
     out(h).innerHTML='линия ресниц <b>'+L+'</b> шт., линии радужки <b>'+I+'</b> шт. → радужка ÷ ресницы = <b>'+f2(L?I/L:0,2)+'</b>. '+
-      (flat?verdict(L<=10,L<=10?'홍채 선이 없는 단순한 눈 — 데포르메 화풍엔 어울립니다':'Только ресницы насыщенные, радужка кажется пустой'):verdict(ok,ok?'홍채를 속눈썹보다 성기게 — 눈동자가 맑아 보입니다':'홍채 선이 속눈썹만큼 빽빽해 눈동자가 탁해 보입니다'))+
+      (flat?verdict(L<=10,L<=10?'Простой глаз без линий радужки — подходит для деформированного стиля':'Только ресницы насыщенные, радужка кажется пустой'):verdict(ok,ok?'Радужка реже ресниц — зрачок выглядит ясным':'Линии радужки густые, как ресницы, и зрачок выглядит мутным'))+
       ' <span class="hint">Направление линий: ресницы — вдоль века, радужка — от зрачка наружу.</span>';}
   allIn(h,draw);draw();};
 
@@ -182,8 +182,8 @@ P.p2_sclera=function(h){var W=520,H=300,tint='warm';seg2(h,function(v){tint=v;dr
   function draw(){var L=rv(h,'light');var T={white:[1,1,1],warm:[1,0.965,0.945],cool:[0.955,0.97,1]}[tint];var sc=[L*T[0],L*T[1],L*T[2]].map(function(v){return Math.min(255,v);});
     var s=svgOf(h,W,H);bg(s,W,H);el('rect',{x:20,y:20,width:480,height:260,rx:14,fill:rgbA(SKIN)},s);eyeDraw(s,260,165,300,{sclera:rgbA(sc),iris:'#4a6fb5',lash:6});
     var a=avg3(sc),k=avg3(SKIN);var pure=sc[0]>=254&&sc[1]>=254&&sc[2]>=254;var ok=!pure&&a>k+2&&a<=246;
-    out(h).innerHTML='흰자 RGB <b>'+sc.map(function(v){return Math.round(v);}).join(', ')+'</b> · яркость (среднее трёх значений) <b>'+f2(a,1)+'</b> · яркость кожи <b>'+f2(k,1)+'</b>. '+
-      (pure?verdict(false,'Чисто белый — глаза выглядят как вырезанные из бумаги и наклеенные'):a<=k+2?verdict(false,'흰자가 피부만큼 어두워 눈이 탁합니다'):a>246?verdict(false,'Почти чисто белый — немного снизьте'):verdict(true,'피부보다 조금 밝고 순백은 아님 — 얼굴에 녹아듭니다'))+(tint==='warm'?' · Белок, смещённый к тёплому оттенку, хорошо сочетается с цветом кожи.':'');}
+    out(h).innerHTML='Белок RGB <b>'+sc.map(function(v){return Math.round(v);}).join(', ')+'</b> · яркость (среднее трёх значений) <b>'+f2(a,1)+'</b> · яркость кожи <b>'+f2(k,1)+'</b>. '+
+      (pure?verdict(false,'Чисто белый — глаза выглядят как вырезанные из бумаги и наклеенные'):a<=k+2?verdict(false,'Белок темен, как кожа, и глаз кажется мутным'):a>246?verdict(false,'Почти чисто белый — немного снизьте'):verdict(true,'Чуть светлее кожи, но не чисто белый — вписывается в лицо'))+(tint==='warm'?' · Белок, смещённый к тёплому оттенку, хорошо сочетается с цветом кожи.':'');}
   allIn(h,draw);draw();};
 var IRIS=[170,45,70],GLOW=[230,150,70];
 P.p2_layers=function(h){var W=520,H=320;
@@ -193,11 +193,11 @@ P.p2_layers=function(h){var W=520,H=320;
     [['подложка',IRIS],['После умножения (сверху)',top],['После сложения (снизу)',bot]].forEach(function(q,i){el('rect',{x:360,y:40+i*62,width:44,height:44,rx:8,fill:rgbA(q[1]),stroke:'#d0d6de'},s);ktxt(s,412,58+i*62,q[0],{size:12,fill:C.ink,weight:'bold'});ktxt(s,412,76+i*62,q[1].map(function(v){return Math.round(v);}).join(','),{size:11.5});});
     var okM=m>=130&&m<=205,okA=op>=0.4&&op<=0.7,blown=bot.some(function(v){return v>=255;});
     out(h).innerHTML='Умножение: красный '+IRIS[0]+' × '+m+' ÷ 255 = <b>'+f2(top[0],1)+'</b> (темнее) · сложение: красный '+IRIS[0]+' + '+GLOW[0]+' × '+f2(op,2)+' = <b>'+f2(IRIS[0]+GLOW[0]*op,1)+'</b>'+(IRIS[0]+GLOW[0]*op>255?' → остановка на 255':'')+'. '+
-      verdict(okM,okM?'위쪽 그림자 알맞음':m>205?'Цвет умножения светлый, тень почти не видна':'Цвет умножения тёмный, верх радужки почти чёрный')+' · '+verdict(okA&&!blown,okA&&!blown?'нижний блик подобран правильно':blown?'Блик пересвечен до белого — снизьте непрозрачность':op<0.4?'Слабый свет — радужка выглядит плоской':'Сильный свет — радужка блестит');}
+      verdict(okM,okM?'Тень сверху в меру':m>205?'Цвет умножения светлый, тень почти не видна':'Цвет умножения тёмный, верх радужки почти чёрный')+' · '+verdict(okA&&!blown,okA&&!blown?'нижний блик подобран правильно':blown?'Блик пересвечен до белого — снизьте непрозрачность':op<0.4?'Слабый свет — радужка выглядит плоской':'Сильный свет — радужка блестит');}
   allIn(h,draw);draw();};
-var EMO=[['조용한 기쁨','joy','low'],['Восторженная радость','joy','high'],['참는 화','anger','low'],['터진 화','anger','high'],['참는 슬픔','sad','low'],['Нахлынувшая печаль','sad','high']];
+var EMO=[['Тихая радость','joy','low'],['Восторженная радость','joy','high'],['Сдерживаемый гнев','anger','low'],['Взрыв гнева','anger','high'],['Сдерживаемая грусть','sad','low'],['Нахлынувшая печаль','sad','high']];
 function readEmo(ang,open){var kind=ang>=8?'anger':ang<=-8?'sad':'joy';var high=kind==='sad'?open<0.7:open>1.0;var mid=kind==='sad'?open>=0.7&&open<0.95:open>=0.7&&open<=1.0;return {kind:kind,high:high,mid:mid};}
-function emoName(r){var K={joy:['조용한 기쁨','Восторженная радость'],anger:['참는 화','터진 화'],sad:['참는 슬픔','Нахлынувшая печаль']}[r.kind];return r.mid?K[0].replace('조용한','обычный').replace('참는','обычный')+'(средне)':K[r.high?1:0];}
+function emoName(r){var K={joy:['Тихая радость','Восторженная радость'],anger:['Сдерживаемый гнев','Взрыв гнева'],sad:['Сдерживаемая грусть','Нахлынувшая печаль']}[r.kind];return r.mid?K[0].replace('Тихое','обычный').replace('Сдержанное','обычный')+'(средне)':K[r.high?1:0];}
 P.p2_brow=function(h){var W=520,H=380;
   function draw(){var ang=rv(h,'brow'),op=rv(h,'open')/100,tg=+rv(h,'target');var s=svgOf(h,W,H);bg(s,W,H);
     var r=readEmo(ang,op);var et=r.kind==='anger'?'normal':r.kind==='sad'?'normal':(op<0.45?'normal':'sparkle');
@@ -206,11 +206,11 @@ P.p2_brow=function(h){var W=520,H=380;
     out(h).innerHTML='наклон кончика брови <b>'+num(ang,0)+'°</b> (+ — конец поднимается) · степень открытия глаз <b>'+f2(op*100,0)+'%</b> → читаемое выражение: <b>'+emoName(r)+'</b>. Цель <b>'+T[0]+'</b>: '+verdict(got,got?'Верно':'Пока отличается')+
       '. <span class="hint">Рот остаётся сомкнутым — направлением бровей выбирается вид эмоции, степенью открытости глаз — её сила. У печали наоборот: чем уже прищур, тем сильнее она выглядит.</span>';}
   allIn(h,draw);draw();};
-var EYES={sparkle:['Блестящие глаза','ожидание · радость'],angry:['화난 눈','화'],tear:['Глаза, полные слёз','печаль'],tired:['지친 눈','Нет сил']};
-var READ={sparkle:{smile:'Большая радость и ожидание',open:'Удивлённо восхищается',closed:'Сдерживает волнение',wide:'환호한다',half:'Смотрит отрешённо',grin:'Задумал что-то захватывающее'},
- angry:{smile:'웃으며 화를 참는다(무섭다)',open:'Спорит, повышая голос',closed:'Лёгкое недовольство',wide:'화가 폭발했다',half:'어이없어 말을 잃었다',grin:'Замышляет что-то недоброе'},
- tear:{smile:'Плачет от облегчения',open:'흐느낀다',closed:'Плачет, сдерживаясь (может читаться как капризы)',wide:'Плачет в голос',half:'Просто текут слёзы, с отсутствующим взглядом',grin:'울면서 억지로 웃는다'},
- tired:{smile:'지쳤지만 웃어 보인다',open:'하품하듯 기운 없다',closed:'Молча терпит',wide:'지쳐서 소리친다',half:'Ни о чём не думает',grin:'지쳤는데 수상하게 웃는다'}};
+var EYES={sparkle:['Блестящие глаза','ожидание · радость'],angry:['Сердитые глаза','Гнев'],tear:['Глаза, полные слёз','печаль'],tired:['Усталые глаза','Нет сил']};
+var READ={sparkle:{smile:'Большая радость и ожидание',open:'Удивлённо восхищается',closed:'Сдерживает волнение',wide:'ликует',half:'Смотрит отрешённо',grin:'Задумал что-то захватывающее'},
+ angry:{smile:'сдерживает гнев с улыбкой (жутко)',open:'Спорит, повышая голос',closed:'Лёгкое недовольство',wide:'гнев взорвался',half:'онемел от изумления',grin:'Замышляет что-то недоброе'},
+ tear:{smile:'Плачет от облегчения',open:'всхлипывает',closed:'Плачет, сдерживаясь (может читаться как капризы)',wide:'Плачет в голос',half:'Просто текут слёзы, с отсутствующим взглядом',grin:'плачет и силится улыбнуться'},
+ tired:{smile:'устал, но улыбается',open:'вял, будто зевает',closed:'Молча терпит',wide:'кричит от усталости',half:'Ни о чём не думает',grin:'устал, но подозрительно улыбается'}};
 P.p2_mouth=function(h){var W=520,H=380,eye='sparkle',mouth='smile';
   ctl(h).querySelectorAll('button[data-e]').forEach(function(b){b.addEventListener('click',function(){ctl(h).querySelectorAll('button[data-e]').forEach(function(x){x.classList.remove('on');});b.classList.add('on');eye=b.dataset.e;draw();});});
   ctl(h).querySelectorAll('button[data-m]').forEach(function(b){b.addEventListener('click',function(){ctl(h).querySelectorAll('button[data-m]').forEach(function(x){x.classList.remove('on');});b.classList.add('on');mouth=b.dataset.m;draw();});});
@@ -219,14 +219,14 @@ P.p2_mouth=function(h){var W=520,H=380,eye='sparkle',mouth='smile';
   draw();};
 
 /* ===================== 3부 코·귀·입(시아·박사) ===================== */
-var NLV=['','코끝 점','только тень','코끝 + 콧날 조금','콧날에 빗금','콧날·콧방울 뚜렷'];
+var NLV=['','Точка на кончике носа','только тень','Кончик + немного спинки','Штрихи на спинке носа','Чёткие спинка и крылья'];
 P.p3_nose=function(h){var W=540,H=330;
   function draw(){var n=rv(h,'nose'),f=rv(h,'face');var s=svgOf(h,W,H);bg(s,W,H);
     [140,400].forEach(function(cx,i){var lvN=i?n:3;el('rect',{x:cx-110,y:20,width:220,height:290,rx:16,fill:i?'#fff':'#f5f7fa',stroke:'#e3e8ee'},s);
       var lash=[0,2,4,8,14,20][f];[-1,1].forEach(function(d){eyeDraw(s,cx+d*52,110,74,{side:d,lash:i?lash:6,irisLines:i?Math.round(lash*0.5):3,iris:'#3a3a44',open:0.9});});
-      noseDraw(s,cx,190,90,lvN);mouthDraw(s,cx,240,40,'closed');ktxt(s,cx,300,i?'지금 고른 코':'Сравнение: средне (3)',{size:12,anchor:'middle',fill:C.muted});});
+      noseDraw(s,cx,190,90,lvN);mouthDraw(s,cx,240,40,'closed');ktxt(s,cx,300,i?'Выбранный нос':'Сравнение: средне (3)',{size:12,anchor:'middle',fill:C.muted});});
     var d=Math.abs(n-f),ok=d<=1;
-    out(h).innerHTML='코 정보량 <b>'+n+'</b>('+NLV[n]+') · информативность глаза <b>'+f+'</b> · разница <b>'+d+'</b>. '+verdict(ok,ok?'코와 눈의 그려 넣은 양이 맞습니다':n>f?'코만 실감 나게 진해 얼굴에서 튑니다':'Глаза подробные, а нос слишком прост — центр лица кажется пустым')+
+    out(h).innerHTML='Детали носа <b>'+n+'</b>('+NLV[n]+') · информативность глаза <b>'+f+'</b> · разница <b>'+d+'</b>. '+verdict(ok,ok?'Проработка носа и глаз совпадает':n>f?'Только нос прописан реалистично и выпирает на лице':'Глаза подробные, а нос слишком прост — центр лица кажется пустым')+
       ' <span class="hint">Настоящий нос → оставить только линии краёв → выбрать из них несколько. Чем меньше выбранных линий, тем проще (деформированный) нос.</span>';}
   allIn(h,draw);draw();};
 P.p3_ear=function(h){var W=540,H=360;
@@ -234,13 +234,13 @@ P.p3_ear=function(h){var W=540,H=360;
     var d='M'+P2(cx+r*0.15,chin+r*0.55)+' L'+P2(cx+r*0.18,chin-r*0.05)+' C'+P2(cx+r*0.95,cy+r*0.4)+' '+P2(cx+r*1.05,cy-r*0.2)+' '+P2(cx+r*0.7,cy-r*0.75)+' C'+P2(cx+r*0.3,top-r*0.05)+' '+P2(cx-r*0.6,top)+' '+P2(cx-r*0.92,cy-r*0.4)+' L'+P2(cx-r*0.95,eyeY-r*0.1)+' L'+P2(cx-r*1.12,noseY)+' L'+P2(cx-r*0.94,noseY+r*0.08)+' L'+P2(cx-r*0.97,noseY+r*0.24)+' L'+P2(cx-r*0.9,noseY+r*0.32)+' L'+P2(cx-r*0.86,chin-r*0.04)+' Q'+P2(cx-r*0.7,chin+r*0.03)+' '+P2(cx-r*0.35,chin-r*0.12)+' L'+P2(cx-r*0.2,chin+r*0.55);
     el('path',{d:d,fill:FC.skin,stroke:FC.ink,'stroke-width':2.4},s);
     el('path',{d:'M'+P2(cx-r*0.88,eyeY-r*0.02)+' l '+P2(r*0.14,-r*0.05)+' l '+P2(-r*0.06,r*0.16)+'Z',fill:'#3a3a44'},s);
-    hline(s,cx-r*1.25,cx+r*1.02,eyeY,'глаз',FC.guide,true);hline(s,cx-r*1.25,cx+r*1.02,noseY,'코끝',FC.guide,true);
+    hline(s,cx-r*1.25,cx+r*1.02,eyeY,'глаз',FC.guide,true);hline(s,cx-r*1.25,cx+r*1.02,noseY,'Кончик носа',FC.guide,true);
     var eh=HH*0.24,ecy=top+HH*ey,ex=cx+r*0.12;el('path',{d:'M'+P2(ex,ecy-eh/2)+' C'+P2(ex+eh*0.55,ecy-eh*0.62)+' '+P2(ex+eh*0.5,ecy+eh*0.35)+' '+P2(ex+eh*0.05,ecy+eh/2)+' Q'+P2(ex-eh*0.1,ecy)+' '+P2(ex,ecy-eh/2)+'Z',fill:'#f2c9bd',stroke:FC.ink,'stroke-width':2},s);
     pth(s,'M'+P2(ex+eh*0.08,ecy-eh*0.3)+' Q'+P2(ex+eh*0.32,ecy-eh*0.28)+' '+P2(ex+eh*0.28,ecy+eh*0.1),{w:1.5});
     var midT=(eyeY+noseY)/2;var ok=Math.abs(ecy-midT)<=HH*0.035;
     /* 보는 각도에 따른 귀 너비 */
     var ox=450,oy=60,w=10*Math.abs(Math.sin(rad(th)))+1.5;el('rect',{x:ox-70,y:oy-30,width:140,height:250,rx:12,fill:'#fff',stroke:'#e3e8ee'},s);
-    el('ellipse',{cx:ox,cy:oy+90,rx:w*4.5,ry:62,fill:'#f2c9bd',stroke:FC.ink,'stroke-width':2},s);ktxt(s,ox,oy+180,(th<30?'정면':th<=150?(th>60&&th<120?'옆':'наискосок'):'сзади')+' '+th+'°',{size:12.5,anchor:'middle',fill:C.ink,weight:'bold'});ktxt(s,ox,oy+200,'ширина уха '+f2(w,1),{size:12.5,anchor:'middle',fill:C.teal,weight:'bold'});
+    el('ellipse',{cx:ox,cy:oy+90,rx:w*4.5,ry:62,fill:'#f2c9bd',stroke:FC.ink,'stroke-width':2},s);ktxt(s,ox,oy+180,(th<30?'Прямо':th<=150?(th>60&&th<120?'Сбоку':'наискосок'):'сзади')+' '+th+'°',{size:12.5,anchor:'middle',fill:C.ink,weight:'bold'});ktxt(s,ox,oy+200,'ширина уха '+f2(w,1),{size:12.5,anchor:'middle',fill:C.teal,weight:'bold'});
     out(h).innerHTML='высота середины уха <b>'+f2(ey*100,0)+'%</b> (от высоты головы) · середина между глазами и кончиком носа — <b>'+f2((0.5+0.72)/2*100,0)+'%</b>. '+verdict(ok,ok?'Уши между глазами и кончиком носа — подходящее место':ecy<midT?'Уши высоко — лицо кажется поднятым вверх':'Уши низко — лицо кажется опущенным вниз')+
       ' · Угол взгляда <b>'+th+'°</b>: ширина уха = 10 × |sin '+th+'°| + толщина 1.5 = <b>'+f2(w,1)+'</b>.';}
   allIn(h,draw);draw();};
@@ -253,8 +253,8 @@ P.p3_open=function(h){var W=520,H=360;
     else{var uw=mw*0.7,ud=dep;var dd='M'+P2(cx-uw,ly-ud-6)+' Q'+P2(cx-uw,ly+4)+' '+P2(cx,ly+4)+' Q'+P2(cx+uw,ly+4)+' '+P2(cx+uw,ly-ud-6);
       el('path',{d:dd,fill:'none',stroke:'#fff','stroke-width':14,'stroke-linecap':'round'},s);pth(s,dd,{w:1.2,stroke:'#8d8590'});}
     el('ellipse',{cx:cx,cy:ly-dep*0.5-2,rx:mw*0.38,ry:Math.max(4,dep*0.45),fill:'#d9707f'},s);
-    ktxt(s,cx+mw+18,top+10,'위 이줄 — 一',{size:12.5,fill:C.ink,weight:'bold'});ktxt(s,cx+mw+18,ly,'Нижняя линия — '+(wrong?'一 (неверно)':'U'),{size:12.5,fill:wrong?C.red:C.teal,weight:'bold'});
-    out(h).innerHTML='нижняя челюсть <b>'+a+'°</b> раскрытия → глубина, на которой видна нижняя линия (глубина 10) = 10 × sin '+a+'° = <b>'+f2(dep/6,1)+'</b>. '+(wrong?verdict(false,'Нижние зубы тоже нарисованы линией «一», рот выглядит как плоская пластина'):verdict(a>=8,a>=8?'위 이는 一, 아래 이는 U — 내려다보는 각도라 둥근 이줄이 보입니다':'Рот почти сомкнут — чем шире открыт, тем глубже U'))+'. <span class="hint">Верхняя челюсть крепится к голове и не двигается, поворачивается только нижняя челюсть вокруг оси перед ухом.</span>';}
+    ktxt(s,cx+mw+18,top+10,'Верхние зубы — 一',{size:12.5,fill:C.ink,weight:'bold'});ktxt(s,cx+mw+18,ly,'Нижняя линия — '+(wrong?'一 (неверно)':'U'),{size:12.5,fill:wrong?C.red:C.teal,weight:'bold'});
+    out(h).innerHTML='нижняя челюсть <b>'+a+'°</b> раскрытия → глубина, на которой видна нижняя линия (глубина 10) = 10 × sin '+a+'° = <b>'+f2(dep/6,1)+'</b>. '+(wrong?verdict(false,'Нижние зубы тоже нарисованы линией «一», рот выглядит как плоская пластина'):verdict(a>=8,a>=8?'Верхние зубы — 一, нижние — U: при взгляде сверху виден округлый зубной ряд':'Рот почти сомкнут — чем шире открыт, тем глубже U'))+'. <span class="hint">Верхняя челюсть крепится к голове и не двигается, поворачивается только нижняя челюсть вокруг оси перед ухом.</span>';}
   allIn(h,draw);draw();};
 P.p3_molar=function(h){var W=540,H=340;
   function draw(){var t=rv(h,'conv')/100;var s=svgOf(h,W,H);bg(s,W,H);var A=[150,140],B=[150,215],V=[420,178];
@@ -263,11 +263,11 @@ P.p3_molar=function(h){var W=540,H=340;
     var du=dir(A),dl=dir(B);[[A,du,-1],[B,dl,1]].forEach(function(q){var P0=q[0],d=q[1];for(var i=0;i<6;i++){var x=P0[0]+d[0]*i*42,y=P0[1]+d[1]*i*42;var sz=22*(1-i*0.11);el('rect',{x:x-sz/2,y:y-(q[2]<0?0:sz*0.8),width:sz,height:sz*0.8,rx:3,fill:'#fff',stroke:FC.ink,'stroke-width':1.2,transform:'rotate('+deg(Math.atan2(d[1],d[0])).toFixed(1)+' '+x.toFixed(1)+' '+y.toFixed(1)+')'},s);}
       el('line',{x1:P0[0],y1:P0[1],x2:P0[0]+d[0]*420,y2:P0[1]+d[1]*420,stroke:FC.guide,'stroke-width':1.6,'stroke-dasharray':'6 4'},s);});
     var den=du[0]*dl[1]-du[1]*dl[0];var meet=null;if(Math.abs(den)>1e-4){var tt=((B[0]-A[0])*dl[1]-(B[1]-A[1])*dl[0])/den;if(tt>0)meet=[A[0]+du[0]*tt,A[1]+du[1]*tt];}
-    el('circle',{cx:V[0],cy:V[1],r:8,fill:'none',stroke:C.teal,'stroke-width':2.4},s);ktxt(s,V[0]+12,V[1]-10,'턱 경첩 쪽',{size:12,fill:C.teal,weight:'bold'});
+    el('circle',{cx:V[0],cy:V[1],r:8,fill:'none',stroke:C.teal,'stroke-width':2.4},s);ktxt(s,V[0]+12,V[1]-10,'К суставу челюсти',{size:12,fill:C.teal,weight:'bold'});
     if(meet&&meet[0]<W)el('circle',{cx:meet[0],cy:meet[1],r:6,fill:FC.guide},s);
     var dist=meet?Math.hypot(meet[0]-V[0],meet[1]-V[1]):Infinity;var ok=t>=0.75;
     out(h).innerHTML='степень сведения <b>'+f2(t*100,0)+'%</b> · расстояние до точки, где сходятся продолжённые линии верхнего и нижнего коренных зубов <b>'+(isFinite(dist)?f2(dist,0)+'px':'Не сходятся (параллельны)')+'</b>. '+
-      verdict(ok,ok?'Две линии сходятся в одной точке внутри — видна глубина рта':t<0.3?'어금니가 정면을 향해 서 있습니다 — 보이지 않는 안쪽 방향을 놓쳤습니다':'Линии сходятся, но точка встречи слишком далеко')+'. <span class="hint">Если дорисовать невидимые линии, верхняя и нижняя линии расходятся, как у щелкунчика, и сходятся в одной точке внутри.</span>';}
+      verdict(ok,ok?'Две линии сходятся в одной точке внутри — видна глубина рта':t<0.3?'Коренные зубы стоят лицом к зрителю — упущено невидимое направление вглубь':'Линии сходятся, но точка встречи слишком далеко')+'. <span class="hint">Если дорисовать невидимые линии, верхняя и нижняя линии расходятся, как у щелкунчика, и сходятся в одной точке внутри.</span>';}
   allIn(h,draw);draw();};
 
 /* ===================== 4부 머리카락(하루·시아·모아) ===================== */
@@ -294,7 +294,7 @@ P.p4_blocks=function(h){var W=520,H=380;
     el('path',{d:'M'+P2(cx,top)+' C'+P2(cx-R*0.56,top)+' '+P2(cx-R*0.88,top+R*0.4)+' '+P2(cx-R*0.88,top+R)+' C'+P2(cx-R*0.88,top+R*1.55)+' '+P2(cx-R*0.36,top+HH-R*0.1)+' '+P2(cx,top+HH)+' C'+P2(cx+R*0.36,top+HH-R*0.1)+' '+P2(cx+R*0.88,top+R*1.55)+' '+P2(cx+R*0.88,top+R)+' C'+P2(cx+R*0.88,top+R*0.4)+' '+P2(cx+R*0.56,top)+' '+P2(cx,top)+'Z',fill:FC.skin,stroke:FC.ink,'stroke-width':2.2},s);
     [-1,1].forEach(function(d){eyeDraw(s,cx+d*(ew*1.05),ey+ew*0.2,ew,{side:d,lash:lash,irisLines:Math.round(lash/2),iris:'#4a3b5c'});});noseDraw(s,cx,ey+HH*0.2,HH*0.12,Math.min(5,lv));mouthDraw(s,cx,top+HH*0.86,HH*0.13,'smile');
     var want=lv+1,ok=Math.abs(b-want)<=1;
-    out(h).innerHTML='сгустки волос <b>'+b+'</b> шт. · информативность лица <b>'+lv+'</b> → подходящее число сгустков <b>'+want+'шт. примерно</b>. '+verdict(ok,ok?'Количество деталей головы и лица согласовано':b>want?'Только волосы разбиты на мелкие части, поэтому сложнее лица':'얼굴은 자세한데 머리가 큰 판 하나처럼 보입니다')+' <span class="hint">Мало сгустков — плоско (просто), много — объёмно (реалистично). Если делить сгустки дальше, получается ещё подробнее.</span>';}
+    out(h).innerHTML='сгустки волос <b>'+b+'</b> шт. · информативность лица <b>'+lv+'</b> → подходящее число сгустков <b>'+want+'шт. примерно</b>. '+verdict(ok,ok?'Количество деталей головы и лица согласовано':b>want?'Только волосы разбиты на мелкие части, поэтому сложнее лица':'Лицо детальное, а волосы похожи на одну большую пластину')+' <span class="hint">Мало сгустков — плоско (просто), много — объёмно (реалистично). Если делить сгустки дальше, получается ещё подробнее.</span>';}
   allIn(h,draw);draw();};
 P.p4_flow=function(h){var W=520,H=360;
   function draw(){var mode=rv(h,'mode'),style=rv(h,'style'),part=rv(h,'part')/100;var s=svgOf(h,W,H);bg(s,W,H);var cx=260,cy=200,R=130;
@@ -306,7 +306,7 @@ P.p4_flow=function(h){var W=520,H=360;
         pth(s,'M'+P2(sx+dx*4,sy-12)+' Q'+P2(sx+dx*R*0.15,sy+R*0.2)+' '+P2(sx+dx*R*0.22,sy+R*0.75),{stroke:'#7a4fb0',w:2});}
       pth(s,'M'+P2(px,cy-R*1.0)+' L'+P2(px+(px-cx)*0.1,cy-R*0.45),{stroke:FC.guide,w:2.4,dash:'5 3'});}
     var ok=mode==='all'||style==='simple';
-    out(h).innerHTML='Место роста: <b>'+(mode==='one'?'정수리 한 점':'вся голова (от пробора и линии волос)')+'</b> · характер рисунка: <b>'+(style==='simple'?'простой рисунок':'реалистичный рисунок')+'</b>. '+
+    out(h).innerHTML='Место роста: <b>'+(mode==='one'?'Одна точка на макушке':'вся голова (от пробора и линии волос)')+'</b> · характер рисунка: <b>'+(style==='simple'?'простой рисунок':'реалистичный рисунок')+'</b>. '+
       verdict(ok,mode==='one'?(ok?'В простом рисунке волосы, растущие из одной точки, тоже воспринимаются как условность':'В реалистичном рисунке, если волосы растут из одной точки, они выглядят как парик на голове'):'Растут по всей голове и ниспадают от пробора и макушки')+'.';}
   allIn(h,draw);draw();};
 P.p4_strands=function(h){var W=520,H=320;
@@ -325,28 +325,28 @@ var LVW={eye:['','simple dot-like eyes','simple eyes with one highlight','anime 
  hair:['','hair as one flat shape','hair in two or three big clumps','hair in four or five clumps with a few strands','hair in many clumps with fine strands','highly detailed hair with individual strands']};
 P.p5_detail=function(h){var W=520,H=230;
   function draw(){var v={eye:rv(h,'eye'),nose:rv(h,'nose'),mouth:rv(h,'mouth'),hair:rv(h,'hair')};var s=svgOf(h,W,H);bg(s,W,H);
-    var keys=['eye','nose','mouth','hair'],lab={eye:'глаз',nose:'코',mouth:'입',hair:'голова'};keys.forEach(function(k,i){el('rect',{x:80,y:20+i*50,width:v[k]*80,height:32,rx:6,fill:C.teal,opacity:.25+v[k]*0.15},s);ktxt(s,70,41+i*50,lab[k],{size:13,anchor:'end',fill:C.ink,weight:'bold'});ktxt(s,90+v[k]*80,41+i*50,String(v[k]),{size:13,fill:C.ink});});
+    var keys=['eye','nose','mouth','hair'],lab={eye:'глаз',nose:'Нос',mouth:'Рот',hair:'голова'};keys.forEach(function(k,i){el('rect',{x:80,y:20+i*50,width:v[k]*80,height:32,rx:6,fill:C.teal,opacity:.25+v[k]*0.15},s);ktxt(s,70,41+i*50,lab[k],{size:13,anchor:'end',fill:C.ink,weight:'bold'});ktxt(s,90+v[k]*80,41+i*50,String(v[k]),{size:13,fill:C.ink});});
     var arr=keys.map(function(k){return v[k];});var spread=Math.max.apply(null,arr)-Math.min.apply(null,arr);var ok=spread<=1;
     var txt=keys.map(function(k){return LVW[k][v[k]];}).join(', ')+(ok?', consistent level of detail across the face':'');
-    out(h).innerHTML='Разница между самым подробным и самым простым местом <b>'+spread+'</b>. '+verdict(ok,ok?'Информативность деталей выбирает':'한 부위만 튑니다 — 차이를 1 이하로')+'<div class="promptbox" style="margin-top:8px"><b>Собранное предложение о деталях</b><pre>'+txt+'</pre></div>';}
+    out(h).innerHTML='Разница между самым подробным и самым простым местом <b>'+spread+'</b>. '+verdict(ok,ok?'Информативность деталей выбирает':'Выпирает одна часть — разница должна быть не больше 1')+'<div class="promptbox" style="margin-top:8px"><b>Собранное предложение о деталях</b><pre>'+txt+'</pre></div>';}
   allIn(h,draw);draw();};
-var PAINT=[['sc','흰자는 순백이 아니게','off-white sclera slightly warmer than pure white'],['mul','Тень умножения в верхней части радужки','darker shadow on the upper part of the iris under the eyelid'],['add','Блик в нижней части радужки','warm glow on the lower part of the iris'],['hl','하이라이트 두 개','one large and one small highlight in each eye'],['line','Контур светлого участка — коричневый','line art around light areas tinted brown, not pure black']];
+var PAINT=[['sc','Белок не чисто белый','off-white sclera slightly warmer than pure white'],['mul','Тень умножения в верхней части радужки','darker shadow on the upper part of the iris under the eyelid'],['add','Блик в нижней части радужки','warm glow on the lower part of the iris'],['hl','Два блика','one large and one small highlight in each eye'],['line','Контур светлого участка — коричневый','line art around light areas tinted brown, not pure black']];
 P.p5_paint=function(h){var W=520,H=280;
   function draw(){var on={};PAINT.forEach(function(p){on[p[0]]=rv(h,p[0]);});var s=svgOf(h,W,H);bg(s,W,H);el('rect',{x:20,y:20,width:480,height:240,rx:14,fill:rgbA(SKIN)},s);
     var base=[70,110,170];eyeDraw(s,260,165,290,{sclera:on.sc?'rgb(238,230,226)':'#ffffff',paint:{top:on.mul?rgbA(base.map(function(v){return v*0.55;})):rgbA(base),mid:rgbA(base),bot:on.add?rgbA([140,170,215]):rgbA(base),shadeLid:on.mul?'rgb(70,50,80)':null,shadeOp:.3},hl:on.hl?1.2:0,lash:8,lineCol:on.line?'#5a3a30':FC.ink});
     var n=PAINT.filter(function(p){return on[p[0]];}).length;var txt=PAINT.filter(function(p){return on[p[0]];}).map(function(p){return p[2];}).join(', ');
-    out(h).innerHTML='칠하기 조각 <b>'+n+' / 5</b>. '+verdict(n>=4,n>=4?'Глаза вписаны в лицо, появилась глубина':'조각이 적어 눈이 스티커처럼 평평합니다')+'<div class="promptbox" style="margin-top:8px"><b>Собранное предложение о заливке</b><pre>'+(txt||'(выберите фрагмент)')+'</pre></div>';}
+    out(h).innerHTML='Фрагментов раскраски <b>'+n+' / 5</b>. '+verdict(n>=4,n>=4?'Глаза вписаны в лицо, появилась глубина':'Фрагментов мало, и глаз плоский, как наклейка')+'<div class="promptbox" style="margin-top:8px"><b>Собранное предложение о заливке</b><pre>'+(txt||'(выберите фрагмент)')+'</pre></div>';}
   allIn(h,draw);draw();};
-P.p5_mask=function(h){var W=520,H=380;var REG={eyes:[360,120,'два глаза (с бровями)'],mouth:[200,110,'입'],face:[620,700,'얼굴 전체']};
+P.p5_mask=function(h){var W=520,H=380;var REG={eyes:[360,120,'два глаза (с бровями)'],mouth:[200,110,'Рот'],face:[620,700,'Всё лицо']};
   function draw(){var reg=rv(h,'reg'),pad=rv(h,'pad')/100;var R=REG[reg];var mw=R[0]*(1+pad),mh=R[1]*(1+pad);var s=svgOf(h,W,H);bg(s,W,H);var sc=H/1536*0.92,ox=(W-1024*sc)/2,oy=14;
     el('rect',{x:ox,y:oy,width:1024*sc,height:1536*sc,fill:'#fff',stroke:'#d0d6de'},s);headF(s,ox+512*sc,oy+300*sc,620*sc,{hair:FC.hairB,eye:'normal',mouth:'smile'});
     var cy={eyes:oy+(300+620*0.53)*sc,mouth:oy+(300+620*0.86)*sc,face:oy+(300+620*0.5)*sc}[reg];
     el('rect',{x:ox+512*sc-mw*sc/2,y:cy-mh*sc/2,width:mw*sc,height:mh*sc,fill:'rgba(224,51,127,.25)',stroke:FC.guide,'stroke-width':2},s);
     var ratio=mw*mh/(1024*1536);var ok=reg!=='face'&&ratio<=0.06&&pad>=0.1;
     out(h).innerHTML='Рисунок 1024 × 1536 = <b>1 572 864</b> пикселей · закрытая область '+f2(mw,0)+' × '+f2(mh,0)+' = <b>'+Math.round(mw*mh).toLocaleString()+'</b> → доля, которая перерисовывается <b>'+f2(ratio*100,2)+'%</b>. '+
-      verdict(ok,reg==='face'?'얼굴 전체를 가리면 사람이 바뀝니다 — 고칠 부위만':ok?R[2]+'Закрыт только край, и есть запас по окружности':pad<0.1?'Нет запаса у границы, стык может быть заметен':'Закрытая область широка, поэтому меняются и другие детали');}
+      verdict(ok,reg==='face'?'Если закрыть всё лицо, персонаж станет другим — только исправляемую часть':ok?R[2]+'Закрыт только край, и есть запас по окружности':pad<0.1?'Нет запаса у границы, стык может быть заметен':'Закрытая область широка, поэтому меняются и другие детали');}
   allIn(h,draw);draw();};
-var STY={chibi:['Простой (деформированный)',1,0,'코는 점, 속눈썹 굵은 선 하나, 하이라이트 크게'],anime:['애니풍',3,2,'코끝 + 콧날 조금, 속눈썹 몇 가닥, 하이라이트 두 개'],semi:['полуреалистичный',4,4,'콧날 빗금, 속눈썹·홍채 선 많이, 하이라이트 작게']};
+var STY={chibi:['Простой (деформированный)',1,0,'Нос точкой, одна толстая линия ресниц, крупные блики'],anime:['Аниме',3,2,'Кончик носа и немного спинки, несколько ресниц, два блика'],semi:['полуреалистичный',4,4,'Штрихи на спинке носа, много линий ресниц и радужки, мелкие блики']};
 P.p5_style=function(h){var W=540,H=300,st='anime';seg2(h,function(v){st=v;draw();});
   function draw(){var p=STY[st];var s=svgOf(h,W,H);bg(s,W,H);var lash=[0,2,4,8,14,20][p[1]];
     [-1,1].forEach(function(d){var g=eyeDraw(s,270+d*95,120,150,{side:d,inY:0,outY:0.6,lash:lash,irisLines:p[2]*2,hl:st==='chibi'?1.5:st==='semi'?0.6:1,iris:'#3d6fb0',hex:true});});
@@ -356,12 +356,12 @@ P.p5_style=function(h){var W=540,H=300,st='anime';seg2(h,function(v){st=v;draw()
 
 /* ===================== 6부 진단 ===================== */
 var CHECK6=['① Места и углы (положение деталей · направление головы)','② Структура (шестиугольник · роговица · линии · объём головы · места роста волос)','③ Информативность (согласование деталей между собой)','④ Заливка (белок · тени · свет · блики)','⑤ Выражение (сочетание бровей · глаз · рта)'];
-var FAIL6=[1,0,0,1,1,2,3,4];var FAILWHY6=['Зрачок выступает за пределы роговицы.','Лицо под углом, но ширина двух глаз одинакова.','Уши ниже, чем между глазами и кончиком носа.','Коренные зубы открытого рта направлены прямо вперёд.','Волосы прилегают к контуру головы, объёма нет.','코만 실감 나게 진해 다른 부위와 정보량이 다릅니다.','흰자가 순백이고 눈동자가 한 색이라 스티커 같습니다.','Кончики бровей подняты — читается как гнев, а не радость.'];
+var FAIL6=[1,0,0,1,1,2,3,4];var FAILWHY6=['Зрачок выступает за пределы роговицы.','Лицо под углом, но ширина двух глаз одинакова.','Уши ниже, чем между глазами и кончиком носа.','Коренные зубы открытого рта направлены прямо вперёд.','Волосы прилегают к контуру головы, объёма нет.','Только нос прописан реалистично — детализация не как у других частей.','Белок чисто белый, а зрачок одноцветный — похоже на наклейку.','Кончики бровей подняты — читается как гнев, а не радость.'];
 P.p6_check=function(h){var c=ctl(h),sel=c.querySelector('select');h.innerHTML='';var list=document.createElement('div');list.style.cssText='display:flex;flex-direction:column;gap:6px';h.appendChild(list);var done=0;
-  function build(){list.innerHTML='';done=0;CHECK6.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.className='btn';b.style.textAlign='left';b.textContent=t;b.addEventListener('click',function(){press(i,b);});list.appendChild(b);});out(h).innerHTML='점검표를 <b>위에서부터</b> 눌러 보세요.';}
-  function press(i,b){var f=+sel.value,at=FAIL6[f];if(i!==done){out(h).innerHTML='По порядку! Сначала <b>'+CHECK6[done]+'</b>. Порядок: от большего к меньшему.';return;}
+  function build(){list.innerHTML='';done=0;CHECK6.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.className='btn';b.style.textAlign='left';b.textContent=t;b.addEventListener('click',function(){press(i,b);});list.appendChild(b);});out(h).innerHTML='Проходите по чек-листу <b>сверху вниз</b>.';}
+  function press(i,b){var f=+sel.value,at=FAIL6[f];if(done>=99)return;if(i!==done){out(h).innerHTML='По порядку! Сначала <b>'+CHECK6[done]+'</b>. Порядок: от большего к меньшему.';return;}
     if(i<at){b.style.borderColor=C.green;b.style.background='#ecf7ef';b.textContent=CHECK6[i]+' — проходит';done++;out(h).innerHTML=CHECK6[i]+' Пройдено. Переходим к следующему пункту.';}
-    else{b.style.borderColor=C.red;b.style.background='#fdeceb';b.textContent=CHECK6[i]+' — здесь застревает';done=99;out(h).innerHTML='<b>'+CHECK6[i]+'</b> застрял впервые: '+FAILWHY6[f]+' Карточка ошибки f ниже'+(f+1)+'에서 고치는 조각을 보세요.';}}
+    else{b.style.borderColor=C.red;b.style.background='#fdeceb';b.textContent=CHECK6[i]+' — здесь застревает';done=99;out(h).innerHTML='<b>'+CHECK6[i]+'</b> застрял впервые: '+FAILWHY6[f]+' Карточка ошибки f ниже'+(f+1)+': там смотрите фрагмент для исправления.';}}
   sel.addEventListener('change',build);build();};
 
 /* ===================== 실전 연습장 ===================== */
@@ -374,28 +374,28 @@ function bench(){var S=document.getElementById('bench');if(!S)return;var q=funct
   function upd(e){if(e)touched=true;var tgt=q('target').value,turn=+q('turn').value,a=+q('inY').value/10,b=+q('outY').value/10,far=+q('far').value/100,pup=+q('pupil').value;
     var ang=deg(Math.atan((b-a)/10));var shapeOk=tgt==='up'?ang>=8:tgt==='down'?ang<0:(ang>=0&&ang<8);var ratio=turn?Math.cos(rad(55))/Math.cos(rad(5)):1;var farOk=Math.abs(far-ratio)<=0.08;var pupOk=pup<=2;
     if(touched&&shapeOk&&farOk&&pupOk)hit[tgt+turn]=1;
-    board(S.querySelector('.board'),[['форма глаз',f2(ang,1)+'°',shapeOk],['ширина внутреннего глаза',f2(far*100,0)+'% (цель '+f2(ratio*100,0)+'%)',farOk],['положение зрачка',pup<=2?'внутри роговицы':'прилегает к роговице / снаружи',pupOk],['완성한 조합',Object.keys(hit).length+' / 6',Object.keys(hit).length>=6]]);
+    board(S.querySelector('.board'),[['форма глаз',f2(ang,1)+'°',shapeOk],['ширина внутреннего глаза',f2(far*100,0)+'% (цель '+f2(ratio*100,0)+'%)',farOk],['положение зрачка',pup<=2?'внутри роговицы':'прилегает к роговице / снаружи',pupOk],['Готовое сочетание',Object.keys(hit).length+' / 6',Object.keys(hit).length>=6]]);
     var s=el('svg',{viewBox:'0 0 430 300',role:'img','aria-label':'рабочая зона глаз'});var g1=S.querySelector('.g1');g1.innerHTML='';g1.appendChild(s);el('rect',{x:0,y:0,width:430,height:300,fill:'#fbfcfd'},s);
     eyeDraw(s,310,150,150,{side:1,inY:a,outY:b,hex:true,iris:'#3d6fb0'});eyeDraw(s,215-150*far*0.5-20,150,150*far,{side:-1,inY:a,outY:b,hex:true,iris:'#3d6fb0'});
-    var s2=el('svg',{viewBox:'0 0 360 200',role:'img','aria-label':'옆에서 본 동공'});var g2=S.querySelector('.g2');g2.innerHTML='';g2.appendChild(s2);el('circle',{cx:220,cy:100,r:80,fill:'#fbf6f2',stroke:FC.ink,'stroke-width':2},s2);
-    var ix=220-66;pth(s2,'M'+P2(ix,60)+' Q'+P2(ix-34,100)+' '+P2(ix,140),{stroke:C.blue,w:2.2});el('line',{x1:ix,y1:60,x2:ix,y2:140,stroke:'#8a5a2b','stroke-width':5},s2);el('ellipse',{cx:ix-pup*2,cy:100,rx:4,ry:16,fill:'#1d1622'},s2);ktxt(s2,20,190,'옆에서 본 눈 — 동공은 각막 안쪽',{size:12});
+    var s2=el('svg',{viewBox:'0 0 360 200',role:'img','aria-label':'Зрачок сбоку'});var g2=S.querySelector('.g2');g2.innerHTML='';g2.appendChild(s2);el('circle',{cx:220,cy:100,r:80,fill:'#fbf6f2',stroke:FC.ink,'stroke-width':2},s2);
+    var ix=220-66;pth(s2,'M'+P2(ix,60)+' Q'+P2(ix-34,100)+' '+P2(ix,140),{stroke:C.blue,w:2.2});el('line',{x1:ix,y1:60,x2:ix,y2:140,stroke:'#8a5a2b','stroke-width':5},s2);el('ellipse',{cx:ix-pup*2,cy:100,rx:4,ry:16,fill:'#1d1622'},s2);ktxt(s2,20,190,'Глаз сбоку — зрачок внутри роговицы',{size:12});
     var M=[!!(hit.up0||hit.up1),!!hit.down1,Object.keys(hit).length>=3];if(touched)missions(S.querySelector('.missions'),M,true);
-    say(S.querySelector('.talk'),[['doctor','e10','Доктор','Цель: '+{up:'올라간 눈',mid:'Базовый глаз',down:'처진 눈'}[tgt]+', '+(turn?'наискосок 30°':'정면')+'.'],['moa','e10','Моа',shapeOk?'Форма глаз правильная.':'Проверьте высоту внешнего и внутреннего уголков.'],['fruitfly','e09','초파리',farOk?(pupOk?'И ширина внутреннего глаза, и зрачок в порядке.':'Зрачок снаружи роговицы. Сдвиньте внутрь.'):'Это глаза на сфере. Внутренний глаз — '+f2(ratio*100,0)+'% примерно.']]);}
+    say(S.querySelector('.talk'),[['doctor','e10','Доктор','Цель: '+{up:'Раскосые вверх',mid:'Базовый глаз',down:'Опущенные уголки'}[tgt]+', '+(turn?'наискосок 30°':'Прямо')+'.'],['moa','e10','Моа',shapeOk?'Форма глаз правильная.':'Проверьте высоту внешнего и внутреннего уголков.'],['fruitfly','e09','Дрозофила',farOk?(pupOk?'И ширина внутреннего глаза, и зрачок в порядке.':'Зрачок снаружи роговицы. Сдвиньте внутрь.'):'Это глаза на сфере. Внутренний глаз — '+f2(ratio*100,0)+'% примерно.']]);}
   wire(S,upd);upd();}
 function expr(){var S=document.getElementById('expr');if(!S)return;var q=function(n){return S.querySelector('[name='+n+']');};var touched=false,hit={};
   function upd(e){if(e)touched=true;var tg=+q('target').value,ang=+q('brow').value,op=+q('open').value/100,m=q('mouth').value;var r=readEmo(ang,op);var T=EMO[tg];
     var kindOk=r.kind===T[1],powOk=!r.mid&&(T[2]==='high')===r.high;var mouthOk={joy:T[2]==='high'?['smile','wide','open']:['smile','closed'],anger:T[2]==='high'?['wide','open']:['closed','half'],sad:T[2]==='high'?['wide','open']:['closed','half']}[T[1]].indexOf(m)>=0;
     if(touched&&kindOk&&powOk&&mouthOk)hit[tg]=1;
-    board(S.querySelector('.board'),[['брови (вид эмоции)',num(ang,0)+'°',kindOk],['степень открытия глаз (сила)',f2(op*100,0)+'%',powOk],['입',MOUTHS[m],mouthOk],['완성한 표정',Object.keys(hit).length+' / 6',Object.keys(hit).length===6]]);
-    var s=el('svg',{viewBox:'0 0 360 330',role:'img','aria-label':'표정 조합 결과'});var g1=S.querySelector('.g1');g1.innerHTML='';g1.appendChild(s);el('rect',{x:0,y:0,width:360,height:330,fill:'#fbfcfd'},s);
+    board(S.querySelector('.board'),[['брови (вид эмоции)',num(ang,0)+'°',kindOk],['степень открытия глаз (сила)',f2(op*100,0)+'%',powOk],['Рот',MOUTHS[m],mouthOk],['Готовое выражение',Object.keys(hit).length+' / 6',Object.keys(hit).length===6]]);
+    var s=el('svg',{viewBox:'0 0 360 330',role:'img','aria-label':'Результат сочетания'});var g1=S.querySelector('.g1');g1.innerHTML='';g1.appendChild(s);el('rect',{x:0,y:0,width:360,height:330,fill:'#fbfcfd'},s);
     headF(s,180,25,290,{brow:ang,open:op,eye:r.kind==='joy'&&op>=0.5?'sparkle':'normal',mouth:m,hair:FC.hairB});
-    var s2=el('svg',{viewBox:'0 0 360 200',role:'img','aria-label':'완성한 표정'});var g2=S.querySelector('.g2');g2.innerHTML='';g2.appendChild(s2);
+    var s2=el('svg',{viewBox:'0 0 360 200',role:'img','aria-label':'Готовое выражение'});var g2=S.querySelector('.g2');g2.innerHTML='';g2.appendChild(s2);
     EMO.forEach(function(t,i){el('rect',{x:12+(i%3)*116,y:20+Math.floor(i/3)*86,width:108,height:70,rx:8,fill:hit[i]?'#e8f6ec':'#f2f4f7',stroke:hit[i]?C.green:'#d5dbe2'},s2);ktxt(s2,66+(i%3)*116,60+Math.floor(i/3)*86,t[0]+(hit[i]?' ✓':''),{size:12,anchor:'middle',fill:C.ink});});
     var M=[!!hit[2],!!hit[5],Object.keys(hit).length===6];if(touched)missions(S.querySelector('.missions'),M,true);
-    say(S.querySelector('.talk'),[['doctor','e10','Доктор','Цель: '+T[0]+'. Сейчас '+emoName(r)+'으로 읽힌다.'],['haru','e10','조수',kindOk?(powOk?'Сила выражения тоже верна!':'종류는 맞았고, 눈 뜬 정도로 세기를 맞춰요.'+(T[1]==='sad'?' Печаль: чем уже прищур, тем сильнее она накатывает.':'')):'Сначала поменяйте направление бровей.'],['x3','e09','평가단 X3',mouthOk?'입도 표정과 어울려요.':'입이 표정과 따로 놀아요.']]);}
+    say(S.querySelector('.talk'),[['doctor','e10','Доктор','Цель: '+T[0]+'. Сейчас '+emoName(r)+': так это читается.'],['haru','e10','Ассистент',kindOk?(powOk?'Сила выражения тоже верна!':'Вид верный; силу подберите тем, насколько открыты глаза.'+(T[1]==='sad'?' Печаль: чем уже прищур, тем сильнее она накатывает.':'')):'Сначала поменяйте направление бровей.'],['x3','e09','Жюри X3',mouthOk?'И рот подходит к выражению.':'Рот живёт отдельно от выражения.']]);}
   wire(S,upd);upd();}
-var WF=[['eye','форма глаз',[['','Выбор'],['up','올라간 눈(눈꼬리 높게)'],['mid','Базовый глаз'],['down','처진 눈(눈꼬리 낮게)']]],['paint','заливка глаз',[['','Выбор'],['none','한 색으로'],['layer','흰자 순백 아님 + 위 그림자 + 아래 빛']]],['nose','코',[['','Выбор'],['dot','코끝 점'],['shadow','только тень'],['bridge','콧날 뚜렷']]],
- ['mouth','입',[['','Выбор'],['closed','сомкнутый рот'],['smile','웃는 입'],['wide','크게 벌린 입(위 이 一, 아래 이 U)']]],['hair','голова',[['','Выбор'],['vol','Немного больше контура головы, волосы растут по всей поверхности'],['flat','Волосы, прилегающие к коже головы']]],['level','정보량',[['','Выбор'],['even','Равномерно между деталями'],['mixed','Каждая деталь по-своему']]],['age','возраст',[['','Выбор'],['adult','явно указан возраст: взрослый 20-х годов']]]];
+var WF=[['eye','форма глаз',[['','Выбор'],['up','Приподнятые глаза (высокий уголок)'],['mid','Базовый глаз'],['down','Опущенные глаза (низкий уголок)']]],['paint','заливка глаз',[['','Выбор'],['none','Одним цветом'],['layer','Белок не чисто белый + тень сверху + свет снизу']]],['nose','Нос',[['','Выбор'],['dot','Точка на кончике носа'],['shadow','только тень'],['bridge','Чёткая спинка носа']]],
+ ['mouth','Рот',[['','Выбор'],['closed','сомкнутый рот'],['smile','Улыбающийся рот'],['wide','Широко открытый рот (верхние зубы 一, нижние U)']]],['hair','голова',[['','Выбор'],['vol','Немного больше контура головы, волосы растут по всей поверхности'],['flat','Волосы, прилегающие к коже головы']]],['level','Детализация',[['','Выбор'],['even','Равномерно между деталями'],['mixed','Каждая деталь по-своему']]],['age','возраст',[['','Выбор'],['adult','явно указан возраст: взрослый 20-х годов']]]];
 var WFT={eye:{up:'sharp eyes with the outer corners clearly higher than the inner corners',mid:'eyes with the outer corners slightly higher than the inner corners',down:'gentle droopy eyes with the outer corners lower than the inner corners'},paint:{none:'flat single-color irises',layer:'off-white sclera, darker upper iris under the eyelid, warm glow on the lower iris, two highlights'},nose:{dot:'nose as a tiny dot',shadow:'nose shown only by a soft shadow',bridge:'clearly drawn nose bridge'},
  mouth:{closed:'closed mouth',smile:'gentle smile',wide:'wide open laughing mouth, upper teeth as a straight row, lower teeth curving as a U'},hair:{vol:'hair with natural volume slightly larger than the skull, growing from the whole scalp',flat:'hair flat against the scalp'},level:{even:'the same level of detail on eyes, nose, mouth and hair',mixed:''},age:{adult:'an adult in her twenties, adult proportions'}};
 function workshop(){var S=document.getElementById('workshop');if(!S)return;var touched=false;var box=S.querySelector('.ow');
@@ -404,39 +404,39 @@ function workshop(){var S=document.getElementById('workshop');if(!S)return;var t
   function upd(){var o={};WF.forEach(function(f){o[f[0]]=S.querySelector('[name='+f[0]+']').value;});var parts=['Front view, chest-up anime portrait of '+(o.age?WFT.age.adult:'a woman')];
     ['eye','paint','nose','mouth','hair','level'].forEach(function(k){if(o[k]&&WFT[k][o[k]])parts.push(WFT[k][o[k]]);});var text=parts.join(', ')+'. No text.';S.querySelector('.g1 pre').textContent=text;
     var score=['eye','paint','nose','mouth','hair','level'].filter(function(k){return o[k]&&o[k]!=='none'&&o[k]!=='flat'&&o[k]!=='mixed';}).length;var warn=[];
-    if(o.nose==='bridge'&&o.eye&&o.paint!=='layer'&&o.level==='even')warn.push('콧날은 뚜렷한데 눈은 한 색 — 정보량이 어긋납니다.');
-    if(o.nose==='dot'&&o.paint==='layer'&&o.level!=='even')warn.push('코는 점인데 눈은 자세합니다. 정보량을 맞추라는 조각을 넣으세요.');
+    if(o.nose==='bridge'&&o.eye&&o.paint!=='layer'&&o.level==='even')warn.push('Спинка носа чёткая, а глаз одноцветный — детализация расходится.');
+    if(o.nose==='dot'&&o.paint==='layer'&&o.level!=='even')warn.push('Нос точкой, а глаза детальные. Добавьте фрагмент о равной детализации.');
     if(o.eye&&o.mouth==='wide'&&!o.age)warn.push('Широкая сияющая улыбка склоняет к впечатлению юного возраста. Укажите возраст взрослого.');
     warn=warn.filter(Boolean);var need={close:['eye','paint'],sheet:['mouth','eye'],hair:['hair','level']}[job.value];var jobOk=need.every(function(k){return o[k]&&o[k]!=='none'&&o[k]!=='flat'&&o[k]!=='mixed';});
-    board(S.querySelector('.board'),[['점검표',score+' / 6',score===6],['요청 상황 맞춤',jobOk?'верно':'недостаточно',jobOk],['충돌 경고',warn.length+'шт.',warn.length===0],['Указание возраста',o.age?'Явно указан взрослый':'없음',!!o.age]]);
-    var s=el('svg',{viewBox:'0 0 360 200',role:'img','aria-label':'점검표 막대'});var g2=S.querySelector('.g2');g2.innerHTML='';g2.appendChild(s);['форма глаз','칠하기','코','입','голова','정보량'].forEach(function(t,i){var k=['eye','paint','nose','mouth','hair','level'][i];var ok=o[k]&&o[k]!=='none'&&o[k]!=='flat'&&o[k]!=='mixed';el('rect',{x:76,y:14+i*30,width:ok?260:40,height:20,rx:4,fill:ok?C.teal:'#e3e8ee'},s);ktxt(s,70,29+i*30,t,{size:12.5,anchor:'end',fill:C.ink});});
+    board(S.querySelector('.board'),[['Чек-лист',score+' / 6',score===6],['Соответствие ситуации',jobOk?'верно':'недостаточно',jobOk],['Конфликты',warn.length+'шт.',warn.length===0],['Указание возраста',o.age?'Явно указан взрослый':'Нет',!!o.age]]);
+    var s=el('svg',{viewBox:'0 0 360 200',role:'img','aria-label':'Полосы чек-листа'});var g2=S.querySelector('.g2');g2.innerHTML='';g2.appendChild(s);['форма глаз','Раскраска','Нос','Рот','голова','Детализация'].forEach(function(t,i){var k=['eye','paint','nose','mouth','hair','level'][i];var ok=o[k]&&o[k]!=='none'&&o[k]!=='flat'&&o[k]!=='mixed';el('rect',{x:76,y:14+i*30,width:ok?260:40,height:20,rx:4,fill:ok?C.teal:'#e3e8ee'},s);ktxt(s,70,29+i*30,t,{size:12.5,anchor:'end',fill:C.ink});});
     var M=[score===6&&warn.length===0,job.value==='close'&&o.paint==='layer'&&o.nose==='dot'&&o.level==='even',o.age==='adult'&&o.mouth==='wide'&&o.eye&&warn.length===0];if(touched)missions(S.querySelector('.missions'),M,true);
-    say(S.querySelector('.talk'),[['doctor','e10','Доктор','요청 상황: '+job.options[job.selectedIndex].text+'. '+(jobOk?'필요한 조각이 들어 있다.':'이 상황에 꼭 필요한 조각이 빠졌다.')],['haru','e10','조수','점검표 '+score+' / 6'],['fruitfly','e09','초파리',warn.length?warn[0]:'충돌 없음. 조각끼리 맞아.']]);}
+    say(S.querySelector('.talk'),[['doctor','e10','Доктор','Ситуация: '+job.options[job.selectedIndex].text+'. '+(jobOk?'Нужные части есть.':'Не хватает обязательного здесь фрагмента.')],['haru','e10','Ассистент','Чек-лист '+score+' / 6'],['fruitfly','e09','Дрозофила',warn.length?warn[0]:'Конфликтов нет. Фрагменты согласованы.']]);}
   job.addEventListener('change',function(){touched=true;upd();});
-  var cp=S.querySelector('.copy');if(cp)cp.addEventListener('click',function(){var t=S.querySelector('.g1 pre').textContent;if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){cp.textContent='Скопировано';},function(){cp.textContent='직접 선택해 복사하세요';});});upd();}
-var DESK_CA=['зрачок снаружи роговицы','ширина внутреннего глаза без изменений','уши низко','어금니가 정면','Нет объёма головы','코만 진함','Чисто белый белок и радужка одного цвета','Направление бровей не совпадает'];
-var DESK_SYM=['옆에서 본 눈의 동공이 눈 표면보다 앞으로 나와 있다','Лицо повёрнуто, но оба глаза одинакового размера','옆얼굴의 귀가 턱선 가까이 내려와 있다','Внутренние зубы улыбающегося рта, видимого сбоку, смотрят в нашу сторону','얼굴이 유난히 커 보이고 머리가 작아 보인다','Глаза и рот простые, а только нос с насыщенными ноздрями и переносицей','Глаза кажутся белыми, а радужка выглядит плоской наклейкой','Хотели радостное лицо, а выглядит сердитым'];
+  var cp=S.querySelector('.copy');if(cp)cp.addEventListener('click',function(){var t=S.querySelector('.g1 pre').textContent;if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){cp.textContent='Скопировано';},function(){cp.textContent='Выделите и скопируйте сами';});});upd();}
+var DESK_CA=['зрачок снаружи роговицы','ширина внутреннего глаза без изменений','уши низко','Коренные зубы анфас','Нет объёма головы','Тёмный только нос','Чисто белый белок и радужка одного цвета','Направление бровей не совпадает'];
+var DESK_SYM=['На глазу сбоку зрачок выступает вперёд за поверхность глаза','Лицо повёрнуто, но оба глаза одинакового размера','В профиль ухо опущено почти к линии челюсти','Внутренние зубы улыбающегося рта, видимого сбоку, смотрят в нашу сторону','Лицо кажется непомерно большим, а голова маленькой','Глаза и рот простые, а только нос с насыщенными ноздрями и переносицей','Глаза кажутся белыми, а радужка выглядит плоской наклейкой','Хотели радостное лицо, а выглядит сердитым'];
 function desk(){var S=document.getElementById('desk');if(!S)return;var CA=DESK_CA,SYM=DESK_SYM;
   var cur=0,streak=0,seen={},wrong=0,right=0,touched=false;var r=rng(Date.now()%9999+1);
-  function next(){cur=Math.floor(r()*8);S.querySelector('.sym').textContent='증상: '+SYM[cur];var o=S.querySelector('.deskopts');o.innerHTML='';
+  function next(){cur=Math.floor(r()*8);S.querySelector('.sym').textContent='Симптом: '+SYM[cur];var o=S.querySelector('.deskopts');o.innerHTML='';
     var opts=[cur];while(opts.length<4){var k=Math.floor(r()*8);if(opts.indexOf(k)<0)opts.push(k);}opts.sort(function(){return r()-.5;});
     opts.forEach(function(k){var b=document.createElement('button');b.type='button';b.textContent=CA[k];b.addEventListener('click',function(){touched=true;if(k===cur){streak++;right++;seen[cur]=1;b.classList.add('ok');setTimeout(next,500);}else{streak=0;wrong++;b.classList.add('no');}upd();});o.appendChild(b);});}
-  function upd(){var n=Object.keys(seen).length;board(S.querySelector('.board'),[['연속 정답',streak,streak>=3],['угаданный вид',n+' / 8',n===8],['угадано',right,right>0],['틀림',wrong,wrong===0]]);
+  function upd(){var n=Object.keys(seen).length;board(S.querySelector('.board'),[['Серия ответов',streak,streak>=3],['угаданный вид',n+' / 8',n===8],['угадано',right,right>0],['Неверно',wrong,wrong===0]]);
     var M=[streak>=3,n===8,right>=5&&wrong===0];if(touched)missions(S.querySelector('.missions'),M,true);
     var s=el('svg',{viewBox:'0 0 360 200',role:'img','aria-label':'угаданный вид ошибки'});var g=S.querySelector('.g2');g.innerHTML='';g.appendChild(s);CA.forEach(function(t,i){el('rect',{x:16+(i%4)*86,y:20+Math.floor(i/4)*90,width:78,height:70,rx:8,fill:seen[i]?'#e8f6ec':'#f2f4f7',stroke:seen[i]?C.green:'#d5dbe2'},s);ktxt(s,55+(i%4)*86,60+Math.floor(i/4)*90,'f'+(i+1)+(seen[i]?' ✓':''),{size:14,anchor:'middle',fill:C.ink});});
-    say(S.querySelector('.talk'),[['doctor','e10','Доктор','Порядок: места и углы → структура → информативность → заливка → выражение.'],['haru','e10','조수','연속 '+streak+'шт., угаданный вид '+n+' / 8 штук.'],['x2','e09','평가단 X2',wrong?'틀린 건 6부 실패 카드에서 다시 보세요.':'Пока ошибок нет!']]);}
+    say(S.querySelector('.talk'),[['doctor','e10','Доктор','Порядок: места и углы → структура → информативность → заливка → выражение.'],['haru','e10','Ассистент','Подряд '+streak+'шт., угаданный вид '+n+' / 8 штук.'],['x2','e09','Жюри X2',wrong?'Ошибки разберите снова по карточкам сбоев в части 6.':'Пока ошибок нет!']]);}
   next();upd();}
 /* 프롬프트 복사 버튼 */
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.promptbox .copy');if(!b||b.closest('#workshop'))return;var pre=b.parentNode.querySelector('pre');if(!pre)return;var t=pre.textContent;
-  if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){b.textContent='Скопировано';},function(){b.textContent='직접 선택해 복사하세요';});else b.textContent='직접 선택해 복사하세요';});
+  if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){b.textContent='Скопировано';},function(){b.textContent='Выделите и скопируйте сами';});else b.textContent='Выделите и скопируйте сами';});
 /* ===================== 퀴즈·지식 색인·꾸러미 ===================== */
 function quiz(q){var ans=+q.getAttribute('data-ans');var fb=q.querySelector('.fb');var OK=q.querySelector('.qok'),NO=q.querySelector('.qno');q.querySelectorAll('.opts button').forEach(function(b,i){b.addEventListener('click',function(){q.querySelectorAll('.opts button').forEach(function(x){x.classList.remove('ok','no');});b.classList.add(i===ans?'ok':'no');fb.innerHTML=i===ans?'⭕ '+OK.innerHTML:'❌ '+NO.innerHTML;});});}
-function kg(){var raw=document.getElementById('kg-raw');var mount=document.getElementById('kg-mount');if(!raw||!mount)return;var K=JSON.parse(raw.textContent);
-  mount.innerHTML='<input class="kg-search" type="search"><div class="kg-list"></div>';var list=mount.querySelector('.kg-list'),inp=mount.querySelector('input');inp.placeholder='Поиск понятия (например: шестиугольник, роговица, информативность)';inp.setAttribute('aria-label','지식 색인 검색');
-  var TY={Concept:'понятие',Method:'способ',Analogy:'аналогия',Application:'применение',OpenQuestion:'열린 질문'};var pre=document.body.getAttribute('data-root')||'';
-  function render(){var qv=inp.value.trim().toLowerCase();list.innerHTML=K.nodes.filter(function(n){return !qv||(n.label.ko+' '+n.label.en+' '+n.definition.ko).toLowerCase().indexOf(qv)>=0;}).map(function(n){
-    var nb=K.edges.filter(function(e){return e.s===n.id||e.o===n.id;}).map(function(e){var o=e.s===n.id?e.o:e.s;var m=K.nodes.filter(function(x){return x.id===o;})[0];return m?m.label.ko:'';}).filter(Boolean);
-    return '<div class="kg-item"><span class="t">'+(TY[n.type]||n.type)+'</span><b>'+n.label.ko+'</b><span class="muted">'+n.label.en+'</span><div>'+n.definition.ko+'</div>'+(nb.length?'<div class="muted" style="font-size:12.5px">Соседи: '+nb.join(', ')+'</div>':'')+'<a href="'+pre+n.page+n.anchor+'">Перейти к объяснению →</a></div>';}).join('');}
+function kg(){var raw=document.getElementById('kg-raw');var mount=document.getElementById('kg-mount');if(!raw||!mount)return;var K=JSON.parse(raw.textContent);var LG=(document.documentElement.lang||'ko').slice(0,2);function tx(o){o=o||{};return o[LG]||o.en||o.ko||'';}
+  mount.innerHTML='<input class="kg-search" type="search"><div class="kg-list"></div>';var list=mount.querySelector('.kg-list'),inp=mount.querySelector('input');inp.placeholder='Поиск понятия (например: шестиугольник, роговица, информативность)';inp.setAttribute('aria-label','Поиск по указателю знаний');
+  var TY={Concept:'понятие',Method:'способ',Analogy:'аналогия',Application:'применение',OpenQuestion:'Открытые вопросы'};var pre=document.body.getAttribute('data-root')||'';
+  function render(){var qv=inp.value.trim().toLowerCase();list.innerHTML=K.nodes.filter(function(n){return !qv||(n.label.ko+' '+n.label.en+' '+tx(n.label)+' '+tx(n.definition)).toLowerCase().indexOf(qv)>=0;}).map(function(n){
+    var nb=K.edges.filter(function(e){return e.s===n.id||e.o===n.id;}).map(function(e){var o=e.s===n.id?e.o:e.s;var m=K.nodes.filter(function(x){return x.id===o;})[0];return m?tx(m.label):'';}).filter(Boolean);
+    return '<div class="kg-item"><span class="t">'+(TY[n.type]||n.type)+'</span><b>'+tx(n.label)+'</b><span class="muted">'+(tx(n.label)===n.label.en?'':n.label.en)+'</span><div>'+tx(n.definition)+'</div>'+(nb.length?'<div class="muted" style="font-size:12.5px">Соседи: '+nb.join(', ')+'</div>':'')+'<a href="'+pre+n.page+n.anchor+'">Перейти к объяснению →</a></div>';}).join('');}
   inp.addEventListener('input',render);render();var ex=document.getElementById('export-mount');if(!ex)return;
   ex.innerHTML='<div class="exp-btns"><button class="btn" data-x="json">kg.json</button><button class="btn" data-x="ld">JSON-LD</button><button class="btn" data-x="ttl">Turtle (Protégé)</button><button class="btn" data-x="csv">CSV (Neo4j·Gephi)</button><button class="btn" data-x="bib">BibTeX</button><button class="btn" data-x="ris">RIS</button></div>';
   function dl(name,text,type){var b=new Blob([text],{type:type||'text/plain'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);}
@@ -453,4 +453,35 @@ function boot(){document.querySelectorAll('[data-panel]').forEach(function(h){va
   document.querySelectorAll('.quiz').forEach(quiz);kg();practice();
   var pr=document.getElementById('prog');if(pr)window.addEventListener('scroll',function(){var d=document.documentElement;pr.style.width=(100*d.scrollTop/Math.max(1,d.scrollHeight-d.clientHeight))+'%';},{passive:true});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+})();
+
+/* ---------- 외국어판: 그림 안 글자가 상자·옆 글자·그림 밖으로 넘치면 글자 크기만 줄인다 ---------- */
+(function(){
+  var T=0;
+  function bb(e){try{return e.getBBox();}catch(x){return null;}}
+  function shrink(t,k){var b=+t.dataset.fs0||parseFloat(getComputedStyle(t).fontSize)||12;t.dataset.fs0=b;var c=parseFloat(t.style.fontSize)||b;t.style.fontSize=Math.max(b*0.55,c*k).toFixed(2)+'px';}
+  function one(svg){
+    var vb=svg.viewBox&&svg.viewBox.baseVal;if(!vb||!vb.width||!svg.getClientRects().length)return;
+    var ts=[].slice.call(svg.querySelectorAll('text')).filter(function(t){return !t.closest('[transform],defs')&&t.textContent.trim().length>1;});if(!ts.length)return;
+    var rs=[].slice.call(svg.querySelectorAll('rect')).filter(function(r){return !r.closest('[transform],defs');}).map(bb).filter(function(r){return r&&r.width>24&&r.height>12&&r.height<90&&r.width<vb.width*0.8;});
+    ts.forEach(function(t){t.style.fontSize='';
+      var b=bb(t);if(!b||!b.width)return;
+      var L=vb.x+2,R=vb.x+vb.width-2,an=getComputedStyle(t).textAnchor,x=an==='middle'?b.x+b.width/2:an==='end'?b.x+b.width:b.x;
+      var room=an==='middle'?2*Math.min(x-L,R-x):an==='end'?x-L:R-x;if(room>20&&b.width>room)shrink(t,room/b.width);
+      b=bb(t);var cy=b.y+b.height/2;
+      rs.forEach(function(r){if(cy<r.y||cy>r.y+r.height||x<r.x-1||x>r.x+r.width+1)return;if(an!=='middle'&&b.width>r.width*2.2)return;
+        var w=an==='middle'?2*Math.min(x-r.x,r.x+r.width-x)-4:an==='end'?x-r.x-3:r.x+r.width-x-3;
+        if(w>r.width*0.5&&b.width>w){shrink(t,w/b.width);b=bb(t);}});
+    });
+    for(var n=0;n<3;n++){var B=ts.map(bb),hit=false;
+      for(var i=0;i<ts.length;i++)for(var j=i+1;j<ts.length;j++){var p=B[i],q=B[j];if(!p||!q)continue;
+        var oy=Math.min(p.y+p.height,q.y+q.height)-Math.max(p.y,q.y),ox=Math.min(p.x+p.width,q.x+q.width)-Math.max(p.x,q.x);
+        if(oy>Math.min(p.height,q.height)*0.5&&ox>-4&&ox<Math.min(p.width,q.width)*0.9){var k=Math.max(0.7,1-(ox+6)/(p.width+q.width));shrink(ts[i],k);shrink(ts[j],k);B[i]=bb(ts[i]);B[j]=bb(ts[j]);hit=true;}}
+      if(!hit)break;}
+  }
+  function run(){T=0;document.querySelectorAll('svg[viewBox]').forEach(function(s){if(s.querySelector('text'))one(s);});}
+  function ask(){if(!T)T=requestAnimationFrame(run);}
+  ['input','change','click'].forEach(function(e){document.addEventListener(e,ask);});
+  window.addEventListener('load',function(){ask();setTimeout(ask,400);});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ask);
+  if('IntersectionObserver' in window)document.addEventListener('DOMContentLoaded',function(){var o=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting;}))ask();});document.querySelectorAll('.panel,.scene').forEach(function(p){o.observe(p);});});
 })();
